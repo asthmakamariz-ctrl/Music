@@ -1,0 +1,2673 @@
+-- This Script By KABIR
+-- Known Music V7 patch Music Mode moved to main screen                                                                               
+local Players = game:GetService("Players")
+local TweenService = game:GetService("TweenService")
+local RunService = game:GetService("RunService")
+local UserInputService = game:GetService("UserInputService")
+local SoundService = game:GetService("SoundService")
+local HttpService = game:GetService("HttpService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local LocalPlayer = Players.LocalPlayer
+
+if _G.__KnownMusicUnload then pcall(_G.__KnownMusicUnload) end
+
+
+
+local COVERS = {
+    
+    
+    
+}
+
+
+local LIBRARY = {
+    { cat = "Songs", icon = "🎶", songs = {
+        { "Memory Reboot", 105158334993991 },
+        { "Monster", 140021357514406 },
+        { "It was good day", 79622922062181 },
+        { "Blue Young Kai", 84729628311938 },
+        { "Love Story", 135528953872601 },
+        { "Mommyy", 112429422439068 },
+        { "I Got You Baby", 115492336583856 },
+        { "Alone", 105512964264815 },
+        { "Another World", 111351357978027 },
+        { "Isekai", 131874270028720 },
+        { "StarsMoon", 112355709978731 },
+        { "Under the influence", 103222441664136 },
+        { "Sadness", 128159342762162 },
+        { "Sweater Weather", 75254239320157 },
+        { "Doraemon", 121640028060880 },
+        { "Baby Shark", 126462032038855 },
+        { "So Clean", 93958751571254 },
+        { "NoCopyrightSound", 72031945149756 },
+        { "LegendNeverDies", 112738519477450 },
+        { "Thought", 87373439541502 },
+        { "Confess You Love", 87559737835956 },
+        { "SetMcMn", 78631447496051 },
+        { "F Love", 107751127196343 },
+        { "Legends SeasonV2", 122408073574182 },
+        { "Elisa", 114091820625739 },
+        { "Miss The Rage", 126315674063936 },
+        { "beamer boy", 95583089439948 },
+        { "Smile", 92715776009816 },
+        { "Top", 111382782362486 },
+        { "Spit in my face", 106869028772242 },
+        { "Tijolos & Vadias", 112602416423291 },
+        { "VNMPIRE WALK ANTHEM", 94364237013039 },
+        { "why the f", 135402730056990 },
+        { "Illusionary Daytime x Trackmaker", 82944401312241 },
+        { "Rare Gem", 140507264343457 },
+        { "KISS ME AGAIN", 75189946724472 },
+        { "FK HIM FK HER", 108009164504890 },
+        { "UNLEAKED SONG", 135794110796209 },
+        { "SPIT IN MY FACE", 106869028772242 },
+        { "DRAMA - P4RKR", 95207441935506 },
+        { "UNLEAKED SONG (2)", 91402106118372 },
+        { "UNLEAKED SONG (4)", 140447408472411 },
+        { "LOW CORTISOL", 110919391228823 },
+        { "BABY SMOOVE", 130066170910088 },
+        { "JUICE WRLD", 75913208855144 },
+        { "CENTRAL CEE", 136154638131600 },
+        { "BETTER OFF ALONE", 129629944965723 },
+        { "HENCH MAFIA", 91402106118372 },
+        { "LV SANDALS", 111033331077910 },
+        { "TIKTOK SONG", 95044951816322 },
+        { "TURN UP RAKAI", 120314325198233 },
+        { "YEAT", 101007719350746 },
+        { "JUICE WRLD (2)", 77110026287418 },
+        { "BAZOOKA", 121252909004354 },
+        { "RUN IT UP", 73224249939539 },
+        { "UNLEAKED RAP", 133988484250262 },
+        { "TWO FRIENDS", 133727395388987 },
+        { "DORA BARBIE REMIX", 136280433768751 },
+        { "GRT AWAY", 120877338531604 },
+        { "CENTRAL CEE (WAIT 1 MIN)", 73883012408965 },
+        { "TUNG TUNG SAHUR", 71013491834307 },
+        { "THE ONE", 109826227084020 },
+        { "MRBEAST PHONK", 78015487317045 },
+        { "BRAINROT SONG", 71013491834307 },
+        { "UNLEAKED DRILL", 107991662771528 },
+        { "SHOTGUN WILLY", 132378448745518 },
+        { "TRUMP TOWERS", 122754811891557 },
+        { "UNLEAKED SONG (FINAL)", 93876704559783 },
+    } },
+    { cat = "Hindi", icon = "🎵", songs = {
+        { "Kya Mujhe Pyaar Hain", 90093811194361 },
+        { "Sheesha", 116752232238483 },
+        { "Arz Kiya Hai (Tune)", 105085396321463 },
+        { "Akhiyan", 104380086210152 },
+        { "Aalu Kachlu Beta", 138396893861830 },
+        { "Bada Pachtaoge", 79561785821029 },
+        { "Saiyara", 110710316953203 },
+        { "Unke Andaz Karam", 95589943778476 },
+        { "Hai Dill Yein Mera", 113792808283128 },
+        { "Dhun Female", 129981117529204 },
+        { "Manja", 83325283987770 },
+        { "Aaj Mangalwar Hai", 98606901625415 },
+        { "Majisa", 91368973732735 },
+        { "Pal Pal", 77002121761232 },
+        { "Nacho Saare", 108968616078928 },
+        { "Tumse Mil Kar", 133053501453467 },
+        { "Pyar Ka Ehsas", 105568083374120 },
+        { "Ladki Badi Anjani Hai", 128892246666972 },
+        { "Dil Ne Ye Kaha", 113554906905279 },
+        { "Gulabi Gulabi", 102924925389960 },
+        { "Addat", 94103203628909 },
+        { "Naddiyaaa", 128688756073670 },
+        { "Kabhi Kabhi", 101068303675725 },
+        { "Jhol", 121180010622504 },
+        { "Maula Mere", 105017950345985 },
+        { "Mann Mera", 140298499491642 },
+        { "Deewana", 88345320570909 },
+        { "Naini Se Baan", 108734798852042 },
+        { "Saawre", 111219978139804 },
+        { "Kitni Hasrat", 93457193569619 },
+        { "Grish Ka Ganna", 104916889617105 },
+        { "Sason Ki Mala", 120349214701956 },
+        { "Holi Ke din", 115634143210295 },
+        { "Aaj Ki Raat", 73958484988503 },
+        { "Hathi Raja", 106266156568507 },
+        { "New Krish Ka Gana", 112509603877994 },
+        { "Ranjheya Ve", 119786491353134 },
+        { "Mujhe Nafrat Hain", 88750836439164 },
+        { "Pardeshi", 90560862399777 },
+        { "Kabhi Kab Rap", 137355570793959 },
+        { "O Yaara", 117377307469141 },
+        { "Sitam", 81582927737472 },
+        { "Muskaan", 74180449839527 },
+        { "Ishq Aashiqana", 84689783601883 },
+        { "NaNa Karte Karte", 87629461934311 },
+        { "Parde Mein", 81161805007229 },
+        { "Dil Hain Tera", 126020491218161 },
+        { "Zaroori Tha", 90050076108794 },
+        { "Mera Pyaar", 86442760739586 },
+        { "Diwaanaa", 74803752690893 },
+        { "Tum Jo Aayein", 123883140253393 },
+        { "Tera Mera Rista", 133309449131920 },
+        { "Tumhee Aana", 121581884194482 },
+        { "Rab Kare Tujhko", 85476270857623 },
+        { "Tujh Se Naraj", 132205900730979 },
+        { "Bada Achha Lagta", 109840879921151 },
+        { "Tere bin", 71781214973684 },
+        { "Khamosh Mohabbat", 118666072459268 },
+        { "Gujri Da Chann", 111282481151488 },
+        { "Khamosh Lamhe", 97726193472083 },
+        { "Dil Se Dil Tak", 134685803353640 },
+        { "Meri Jaan", 139102299920548 },
+        { "Dil Ka Dard", 107407023558875 },
+        { "Hidden Waltz", 100824797790706 },
+        { "Ganne", 119357861598657 },
+        { "Deewanapan", 134439994702432 },
+        { "Gujariya", 1845981611 },
+        { "Happy New Year", 83743044564436 },
+        { "Aaja Nachle", 74521017097626 },
+        { "Aasman Or Mitti", 96405295753901 },
+        { "Dil Ke Darwaje", 92365720029808 },
+        { "Meri Dunniya", 108385732239876 },
+        { "Tera Saya", 80080225541371 },
+        { "Bombay Dance", 139236184537201 },
+        { "Ishq Wala Love", 123403615670379 },
+        { "Hindi Lofi Tune", 132577644573677 },
+        { "Tere Jaane Ke Bad", 115263024043690 },
+        { "Chandani", 78650988628709 },
+        { "Tere Sang Chalu", 122576339336819 },
+        { "Meri gudiya", 114175444171463 },
+        { "Dj 4", 126783509993412 },
+        { "Punjabi beat", 1843529947 },
+        { "Old song", 83216252825314 },
+        { "Tal se tal", 104146518499289 },
+        { "Mere sanam", 78613963496458 },
+        { "Sajna tere bina", 103302139115985 },
+        { "Jane Jana", 134650387603924 },
+        { "Kuch istarah", 119885323140663 },
+        { "Jaa apni", 134614530553245 },
+        { "Rab ne banaya", 97906503473663 },
+        { "HE RANGLO", 128232876294870 },
+        { "Saiyara", 110710316953200 },
+        { "Tumse Mil Kar", 133053501453470 },
+        { "Dil Ne Ye Kaha", 113554906905280 },
+        { "Punjabi beats", 82089023094290 },
+        { "Classic music", 138258076614938 },
+        { "Zakhmi dil", 135661486008910 },
+        { "Flute", 128645406929371 },
+        { "Classic instru", 128528092176925 },
+        { "Lofi", 121789930884279 },
+        { "Teri muskan", 107549419314669 },
+        { "Yattraa", 101442674877979 },
+        { "Tabla music", 115646003705957 },
+        { "Mera Dil hai", 85482217713419 },
+        { "Deshbhakti music", 133049719197164 },
+        { "Indian tune", 1836662026 },
+        { "Army female", 91062797632311 },
+        { "Mumbai", 119782168568730 },
+        { "Dhol", 1845941602 },
+        { "Eid Mubarak", 93323701329844 },
+        { "Barish lf", 130914943014009 },
+        { "Safed diya lf", 79870159955903 },
+        { "Monsoon lf", 76072949012178 },
+        { "Dilwalo ki raat lf", 78919757020939 },
+        { "Sitar lf", 139934410593453 },
+        { "Gali ki jazbat lf", 104683880244811 },
+        { "Varanasi lf", 82638471286697 },
+        { "Lofi song", 98655198447893 },
+        { "Roshni lf", 79314789550913 },
+        { "Peele lf", 86215561811557 },
+        { "Raahe haqq", 110505245236274 },
+        { "Folk", 87899514024106 },
+        { "Humpty Indian", 99401071829258 },
+        { "Drill", 83751484949774 },
+        { "Sharif rap", 88230423692490 },
+        { "Dil me laba rap", 82032930169402 },
+        { "Phir mile na", 127086260777724 },
+        { "Millionaire", 94934811776053 },
+        { "Pal tere sath", 110279596078935 },
+        { "Machali jal ki cartoon", 117339828368002 },
+        { "Chanda mama", 137849712789753 },
+        { "Indian English", 126025450915457 },
+        { "Saiyaara vibe", 107354016726070 },
+        { "Sath Tera", 121820214573183 },
+        { "Allo bola cartoon", 122164037939854 },
+        { "Padhai krr", 136061056632828 },
+        { "Tere saath", 73871797944492 },
+        { "Chehra tera", 139374510801458 },
+        { "Bir baba", 1843230492 },
+        { "Chaht Pooja", 73084082381931 },
+        { "Pyar dj", 79369302778065 },
+        { "Rani ki sharan", 87255995323443 },
+        { "5 meel", 129784602145297 },
+        { "Flute", 92563116693283 },
+        { "Chandni dj", 104535102460516 },
+        { "Dil tere naam", 82119152763430 },
+        { "Nani re lofi", 107342509701576 },
+        { "Shant hai", 93660780339059 },
+        { "Vishnu", 70471340240984 },
+        { "Pahad ne kaha", 119555876353738 },
+        { "Haiya o haiya", 139639859892400 },
+        { "Mera desh", 94837530164315 },
+        { "Baras jao", 101780307524399 },
+        { "Aam chorii cartoon", 86611489886161 },
+        { "Aha tamatar cartoon", 112555556320019 },
+        { "Akkar bakar cartoon", 138444140604483 },
+        { "Aaj itwar cartoon", 103722082301706 },
+        { "Lala ji ne cartoon", 86887312926980 },
+        { "Meri daadi cartoon", 131238921801606 },
+        { "Bandar mama cartoon", 77263772159971 },
+        { "Pyas Lage toh cartoon", 115090183967398 },
+        { "Train cartoon", 97110752268016 },
+        { "Mere pas cartoon", 77792251922567 },
+        { "Kala kauwa cartoon", 79770885582278 },
+        { "Jungle raja cartoon", 84768901067367 },
+        { "Dhruv taara cartoon", 72774455298388 },
+        { "Ghoom jaate", 93893303017701 },
+        { "Poshampa cartoon", 86037929142562 },
+        { "Mummy roti carton", 92159639622762 },
+        { "Boli naani carton", 108002134927686 },
+        { "Dhobi aya cartoon", 102527468775467 },
+        { "Aya re aya cartoon", 122743125857610 },
+        { "Chunu munu cartoon", 104524774478492 },
+        { "Upar pnkha cartoon", 91631335718645 },
+        { "Bili mausi carton", 103871505736724 },
+        { "Diwali carton", 102526847576908 },
+        { "Ham mil jaye", 76948866499610 },
+        { "Om Jai Jagdish", 130415059925418 },
+        { "Akkad bakkad", 137480852451559 },
+        { "Ek Baisaakh", 116475124551713 },
+        { "Love at Campus", 136346371303698 },
+        { "Bas Tum", 112851740292504 },
+        { "INCONSOLABLE", 102407649658519 },
+        { "PRABESH HAS GONE", 118978829259078 },
+        { "Ajnabi dil0", 89877061514035 },
+        { "Jeena Tere Saath", 106583505170970 },
+        { "ANJALI & RAJAH DANCE", 111488466511169 },
+        { "Multilingual Flow", 85901280871222 },
+        { "Dhol pe Dil", 106986497201569 },
+        { "Rakhab bhoj", 133615560686290 },
+        { "Balma jiya", 109224869338481 },
+        { "Holiya me nas", 72675682795213 },
+        { "Saiya nasela", 139269047862101 },
+        { "Dewara gaaj", 137051034496416 },
+        { "Ahiran ke barte", 95557700857308 },
+        { "Babuwan", 95045992900498 },
+        { "Aye more", 137976773108071 },
+        { "Janam din", 121380940704689 },
+        { "Village Good news", 1845903379 },
+        { "Khade", 1842533213 },
+        { "Village vibe", 1845903334 },
+        { "Village vibe2", 1845903428 },
+        { "Village vibe3", 1845903521 },
+        { "Village vibe4", 1845903760 },
+        { "Village vibe5", 1845903460 },
+        { "Village fluet", 1845903073 },
+        { "TUM KYU (NEW)", 120678363463631 },
+        { "Meri khata", 131214297366948 },
+        { "Panjabi", 121956397065964 },
+        { "Sukuna Laugh", 103495797355432 },
+        { "CHOLI FAR HOLI", 108864261717731 },
+        { "NAGIN", 140416650356253 },
+        { "Palangiya", 134375783535696 },
+        { "Pilade", 98228018981417 },
+        { "Lipstick", 83374498750674 },
+        { "Choliya", 93078791720432 },
+        { "Kamar Dabaio", 71653972333706 },
+        { "Chand Ke Par", 91134868679682 },
+        { "Thar Me", 136789085491965 },
+        { "2 Inch", 83171687343733 },
+        { "Hira Beta", 120299976222423 },
+        { "Bigad Jaai", 135949515851198 },
+        { "Kamar Me", 101894195324614 },
+        { "Dhibari Me", 96541968577649 },
+        { "Piye Kala Sadi", 122331800619110 },
+        { "Chadhal Jwani", 126781378473141 },
+        { "Hotel Me Lali", 104168964105392 },
+        { "Hamro Jawaniya", 104173921656472 },
+        { "Sam Hai Dhuwa", 136684218174715 },
+        { "Sad Kadi", 136299409016319 },
+        { "Lalten Jera", 138718021499311 },
+        { "Mor Patar", 114600814944118 },
+        { "Mukhiya Ji", 122113290587668 },
+        { "Tel Lagake", 133569643444831 },
+        { "Maja Lelo", 108245532387039 },
+        { "Nache", 92303862176305 },
+        { "Pagli", 125564972529243 },
+        { "Ratiya", 76300293944593 },
+        { "Rangdar", 76727336382744 },
+        { "Tspela", 115122625333977 },
+        { "Khel", 130004020377325 },
+        { "Ohi Re", 125094058468676 },
+        { "Aaj Rowatani", 91552222953109 },
+        { "Hazaribagh", 107698930570051 },
+        { "Chadal", 114771441506579 },
+        { "Aate Sane", 100473370021828 },
+        { "Sajke Sawar Ke", 118414609622581 },
+        { "Bund Bund", 91554353291575 },
+        { "Dilwa Le", 116238082024512 },
+        { "2008 Se", 140544683220654 },
+        { "Roje Roje", 111892824018097 },
+        { "Kalkatwa", 121497374231373 },
+        { "Sone Nhi Diya", 128936343746059 },
+        { "Udiye Nu", 89994993222882 },
+        { "Raja Bandha", 113693716105801 },
+        { "Rahita Ankhi", 138806456359584 },
+        { "Aam Ka Swad", 75422701560027 },
+    } },
+    { cat = "Bhojpuri", icon = "➿", songs = {
+        { "Lamba Lamba Ghughat", 78431826650714 },
+        { "Balam Ke Pichkari", 89700384406008 },
+        { "Moh Lelo", 95909411418420 },
+        { "Sunny Dancer", 133421259018974 },
+        { "TakTaki Bhojpuri", 78735782383680 },
+        { "Ladki Deewani", 102511873453786 },
+        { "Bansuri", 79568658897083 },
+        { "Sejiya Pe Piya", 87577798625777 },
+        { "Nimbu Kharbuja", 87577798625777 },
+        { "Sadi Ladki", 104574653065736 },
+        { "Dar Lage", 128470232274219 },
+        { "Hamra Mard", 131679833636653 },
+        { "Video Calling", 126309103230345 },
+        { "Sadiya Karoya", 140415804746906 },
+        { "Ghaghri", 124233673176294 },
+        { "TakaTaki", 117615820552185 },
+        { "Kunj Bihari", 108588298945210 },
+    } },
+    { cat = "Phonk", icon = "🎼", songs = {
+        { "F HIM F HER", 108009164504890 },
+        { "idk", 73241684077534 },
+        { "Rakai Turn Up", 120314325198233 },
+        { "INTERNET SWIPING 2", 76345869140703 },
+        { "Playboi Carti 24 Songs", 101448039772098 },
+        { "VERTIGO FUNK (ULTRA SLOWED)", 100243051031264 },
+        { "haha (NGI)", 122114766584918 },
+        { "MAMMA MIA FUNK -THE END- (SLOWED)", 134153043498082 },
+        { "MONTAGEM DRESCE", 134687778902887 },
+        { "spooky scary lol", 100828050594137 },
+        { "DARE", 139188421510869 },
+        { "Montagem Vida", 79889952866985 },
+        { "Montagem Balada", 83797836818857 },
+        { "BRAZILIAN PHONK NEW", 85635811474451 },
+        { "Gangstas Paradise (Loop)", 6070263388 },
+        { "FISSION (original)", 118349786848415 },
+        { "Escalate", 85306184126616 },
+        { "Resistance Treinamento (Slowed)", 139470412088097 },
+        { "Crystal Link (Super Slowed)", 79400027040201 },
+        { "Uh Bufon Vei (Over Slowed)", 133815463890793 },
+        { "Booya", 101772318848071 },
+        { "FUSION (original)", 89180400948567 },
+        { "Nova La Noche (Ultra Slowed)", 94032061631217 },
+        { "melodia de verão (ultra sped up)", 72844613532784 },
+        { "XENON", 127502623565534 },
+        { "Montagem Conmido", 93461183313089 },
+        { "Funk Fortada (Slowed)", 73351216000380 },
+        { "Bruxanzion", 110991416454626 },
+        { "Funk Osigma (Slowed)", 77659460864754 },
+        { "Vei Slay Solto", 119824506266281 },
+        { "Avakiri", 89750212764961 },
+        { "perpetual", 114339730158889 },
+        { "Louder!", 101379652864597 },
+        { "Siren01 Loader!", 87655745800335 },
+        { "Side of Moon Loader!", 92539330883705 },
+        { "CRYSTAL FUNK!", 103445348511856 },
+        { "GOTH FUNK", 140704128008979 },
+        { "GOTH FUNK (2)", 74482331795312 },
+        { "FEMININO DO VAPO", 106317184644394 },
+        { "PlayerChoice Louder!", 109337680029292 },
+        { "Bambee Bumble bee", 128961712071619 },
+        { "All Time Funk", 123809083385992 },
+        { "BassBoost", 136893418307185 },
+        { "7 Week-", 82149511707056 },
+        { "Din1c", 15689448519 },
+        { "Death Is No More", 16831108393 },
+        { "Beauty Phonk", 96760299701814 },
+        { "Phonk 18", 140642559093189 },
+        { "Eoropa Louder!", 111346133543699 },
+        { "Sirene Louder!", 87655745800335 },
+        { "Anda BassBoost", 128961712071619 },
+        { "F-D-1 Louder!", 124958445624871 },
+        { "Phonk 1", 77501611905348 },
+        { "I'm So Lucky", 120785124326826 },
+        { "One Pound Fish", 91301048841024 },
+        { "XE FUNK", 131415306381990 },
+        { "Tester", 91299590639144 },
+        { "Funk Do Chugi", 111314366671396 },
+        { "Right Now", 91976386006545 },
+        { "UnderMagic", 91007045451630 },
+        { "Toma Toma Funk", 88266916032720 },
+        { "CuteMakMakFunk", 120871403922972 },
+        { "Melodia", 118507373399694 },
+        { "Tomagi", 111668097052966 },
+        { "Nada Tropica", 88663628557954 },
+        { "Caliente", 105492220688862 },
+        { "Funk Sigcuro", 96028783423401 },
+        { "Lalala", 83315524711012 },
+        { "Solo ana noche", 111205815697819 },
+        { "Dress To Impress", 139161205970637 },
+        { "nMisaki, zangel", 16662833837 },
+        { "Phonk Vol.2", 14145620056 },
+        { "Alaanwad", 17422074849 },
+        { "Brazilian Phonk", 108621585736031 },
+        { "Lil Leica", 72920812093264 },
+        { "Phonk Vol.1", 14145625743 },
+        { "Phonk Favela", 103822969964838 },
+        { "Phonk Fiesta", 125498129824026 },
+        { "Doggy Phonk", 123047130884626 },
+        { "Bravery", 72547465795364 },
+        { "Recognized", 124256218818801 },
+        { "Desprezo", 134991005784332 },
+        { "F-Phonk", 101326109963284 },
+        { "TRIPI TROPI", 101241740024903 },
+        { "YA Brazil Phonk", 114811335026475 },
+        { "Hard Drift", 93202214051700 },
+        { "TOMA PHONK", 129098116998483 },
+        { "Beauty (Slowed)", 115249562236391 },
+        { "TOMA FUNK", 126291069838831 },
+        { "LadyLike", 100703161099643 },
+        { "Gold Phonk", 124956323731288 },
+        { "Ratual Phonk", 115175275895587 },
+        { "Controlled Distortion", 97250551932353 },
+        { "Electric phonk", 122338822665007 },
+        { "tiki tiki phonk0", 128510578554487 },
+        { "Brazil phonk", 95443055804465 },
+        { "Soft beat", 137019225880818 },
+        { "Menta phonk", 98337901681441 },
+        { "Louder chang", 97835783105684 },
+        { "Distortion", 124899151072996 },
+        { "No Lights Vol. 2", 14145623221 },
+        { "Assassin's Ride", 73326647630445 },
+        { "Above Phonk", 89824897586105 },
+        { "Savage Slay Phonk", 7183766655538 },
+        { "Alien sound", 137607968986857 },
+        { "Bionic move", 9039527029 },
+        { "Forsaken", 117743970965483 },
+        { "4t5 funk", 95487810073853 },
+        { "Cappuccino loud funk", 75551130724080 },
+        { "Baby funk", 134610654446540 },
+        { "Bombom phonk", 137909689525185 },
+        { "Miku funk", 131583688935138 },
+        { "Blox fruit phonk", 136538143352883 },
+        { "DJ phonk", 135429503218375 },
+        { "Tung phonk", 137416592199766 },
+        { "Miku 2 phonk", 131798612921227 },
+        { "Minecraft Phonk", 120678040638176 },
+        { "Murder", 138027302203633 },
+        { "Kasumi funk", 124624803753646 },
+        { "Bubbly funk", 87479003013360 },
+        { "OS tan phonk", 122371665575795 },
+        { "Los phonk", 110287944154274 },
+        { "Hunter loud phonk", 104586790093302 },
+        { "World funk", 94600262951343 },
+        { "CRK funk", 137537170986832 },
+        { "City boy English", 119325563072602 },
+        { "Ayaka funk", 123743650370924 },
+        { "Muse funk", 77748217190854 },
+        { "TDS song", 72410242871422 },
+        { "Taaaarr", 86895139559166 },
+        { "Rumi", 129850332464874 },
+        { "Alien phonk", 98658514140988 },
+        { "Twilight zone", 137876117248382 },
+        { "Miss Elaina funk", 107953729663068 },
+        { "Mahiru funk", 117513542836099 },
+        { "Evade loud funk", 129644413489268 },
+        { "Robby phonk", 134030224966142 },
+        { "Tower hero phonk", 121022061556358 },
+        { "Spaicyy phonk", 90781522277584 },
+        { "Brr brr phonk", 127054451870050 },
+        { "Tug war", 128521097265695 },
+        { "Under star", 9046740006 },
+        { "Gold digger", 1838489774 },
+        { "Cookies", 9046742475 },
+        { "AB4T", 17422173467 },
+        { "TribalDrums", 119454163125856 },
+        { "Aura", 134289279929880 },
+        { "Ninja phonk", 138658160401701 },
+        { "Steal a brainrot", 138690351078103 },
+        { "Lower bass", 118832946470523 },
+        { "Fast Melody", 100443758034085 },
+        { "Tiki Tiki", 7295730650528 },
+        { "MONTAGEM BALANCA", 136846292036257 },
+        { "MONTAGEM RITUAL", 140292910030604 },
+        { "MONTAGEM SUBURBANA", 139825057894568 },
+        { "MONTAGEM ENLOUQUECER", 138446325624928 },
+        { "BATIDA0", 90364987213606 },
+        { "MONTAGEM VAI", 92197048492263 },
+        { "MONTAGEM SABER", 115055102200101 },
+        { "MONTAGEM FRENSI", 76022231468406 },
+        { "MONTAGEM Jack", 127935775166869 },
+        { "MONTAGEM PRIMATA", 126694565116344 },
+        { "MONTAGEM INCENDIO", 98774765914224 },
+        { "Miguel Phonk", 92299938059573 },
+        { "Copacabana", 135648634110254 },
+        { "Chei De CP", 118351471702293 },
+        { "157", 122488203955460 },
+        { "157 Cafe", 100162235063839 },
+        { "Mega Dos Beats", 112164486056611 },
+        { "Apaixonado", 89460438416730 },
+        { "Bafora", 125154299082694 },
+        { "Acordei", 127870629973068 },
+        { "Desgoverando", 115837046053738 },
+        { "Vai Mamar", 137888824649807 },
+        { "Carnavel", 96934467275534 },
+        { "Lalala Funk", 107314654399868 },
+        { "Cappuccino Assassino", 132733033157915 },
+        { "Sexoagresivo", 111995323199676 },
+        { "Phonk5", 118740708757685 },
+        { "Phonk Rajada", 105126065014034 },
+        { "Phonk Indiano", 87968531262747 },
+        { "Phonk Neve", 13530439660 },
+        { "Goth Funk", 97662362226511 },
+        { "NEW FUNK", 84733736048142 },
+        { "Montagem-Sanor", 113425320169497 },
+        { "MONTAGEM NO MONEY", 133498664318216 },
+        { "MONTAGEM ALTURA (Sped Up)", 127815292192760 },
+        { "MONTAGEM CRISTAL NOTURNO", 103695219371872 },
+    } },
+    { cat = "Multi-Lang", icon = "♾️", songs = {
+        { "Chhogada", 132817140436217 },
+        { "He Ranglo", 128232876294868 },
+        { "Maa Durga", 82446868166514 },
+        { "Jaago Maa Durga", 89047007812046 },
+        { "Shree Durga", 135346318153434 },
+        { "Jay Matadi", 101446595061046 },
+        { "Jay Matadi 2", 131180916782154 },
+        { "Maara Gaam Aavija", 86164220023320 },
+        { "Tunak Tunak", 117542440446894 },
+        { "Swaad", 125800612683016 },
+        { "Mirchaan", 89597415160893 },
+        { "You Drill", 72479777789620 },
+        { "Balle Balle", 101682048332257 },
+        { "Kamal Hogyi", 136891850788169 },
+        { "JagChhorDia", 78465649557695 },
+        { "Punjabi Anthem", 95903202203393 },
+        { "Punjabi Aagye", 76453914422555 },
+        { "Stuck On You", 92771177552423 },
+        { "Love Feel", 98782454029990 },
+        { "Gym Anthem", 131422500622060 },
+        { "YaarSaade", 93346288111590 },
+        { "Alone Sad", 134910708390779 },
+        { "Billi Akh", 88847441771664 },
+        { "Blessings", 87073897877762 },
+        { "Tera Takna", 99214194190760 },
+        { "Att", 78941039670387 },
+        { "Dil Haarda", 85322413880760 },
+        { "Chal Jaan De Na", 135169053277219 },
+        { "Kalla Maskara", 123560369202143 },
+        { "Sansein", 91504531678365 },
+        { "Jay Haryana", 125935250237922 },
+        { "HR DRILL", 91327878757458 },
+        { "NAMARIYA KAMARIYA ME KHOS DEB", 123382440579162 },
+        { "Kamariya Gole Gole Dole Raja", 92471687832864 },
+        { "Kamariya", 89996357870900 },
+        { "Badmash bannan ka shok nhi", 135527292104268 },
+        { "Zamana", 138409201331401 },
+        { "Peg Bhadkaye Jaav Se", 91811736186558 },
+        { "Gokul Sudini", 104114926542377 },
+        { "Ami Marathi", 121884195781496 },
+        { "Baba Maza", 72960995687335 },
+        { "Marathi Bolti", 87905627284419 },
+        { "Un Kaadhal", 81557968839949 },
+        { "Tamil Rap", 78321562362164 },
+        { "Jana Nayagan", 134611908527485 },
+        { "Nee En Uyire", 84710673912283 },
+        { "Kadhal Muttal", 97407313818909 },
+    } },
+    { cat = "English", icon = "🌎", songs = {
+        { "World Cup", 140728588701367 },
+        { "fly Hatsune Miku", 76819270320985 },
+        { "Confess ur love", 82785620948529 },
+        { "insta music 1", 115440201770223 },
+        { "insta music 2", 113458227429706 },
+        { "Oh oh oh music", 110788401793874 },
+        { "Viber", 131847084942844 },
+        { "No more", 1846458016 },
+        { "Macarena", 1846690636 },
+        { "Eminem - Without Me", 6689996382 },
+        { "Hit 2", 81875379204994 },
+        { "Hit 6", 80782846563435 },
+        { "Hit 7", 124497261394793 },
+        { "Arabic", 118301370573950 },
+        { "Indo  dance", 117319578838604 },
+        { "Big guy", 9040174242 },
+        { "Aerobic", 1846906705 },
+        { "Trallalero", 91687744934620 },
+        { "Chandelier of bone", 95213841910953 },
+        { "Brainrot skipidi", 133664122932845 },
+        { "Steal a brainrot", 140045094283652 },
+        { "Six seven", 139678867434517 },
+        { "Sabbb", 122461990558098 },
+        { "Vibe trala", 137248948744544 },
+        { "Tung tung tung", 124984738215587 },
+        { "Brain rap", 120445653626639 },
+        { "Trallalero soft", 139117624240827 },
+        { "Shinchan", 77822847027671 },
+        { "Habi Arabic", 106181259946275 },
+        { "Static (Remix I guess)", 118295238504493 },
+        { "Thick of it", 138539629485431 },
+        { "Pot", 77435705757696 },
+        { "Intro", 117581626943372 },
+        { "SUBSPACED", 96728219115605 },
+        { "HOT-TOPIC HAVOC", 134884767490882 },
+        { "c00lkidd chase theme remix", 78534559289195 },
+        { "anxiety remix", 109504331469029 },
+        { "Trillium", 11544020177022 },
+        { "Danger sound", 906807052 },
+        { "Get out sound", 1890000897 },
+        { "fart", 480957429 },
+        { "Oii oii cat", 115565653791292 },
+        { "67 song", 127798544476125 },
+        { "Sigma rizz", 71465966508640 },
+        { "Hard compose", 137046157171017 },
+        { "Milan", 90780057487045 },
+        { "Sa laya mo", 114196425696929 },
+        { "Ikawww", 137169437925958 },
+        { "Kung", 77153462320056 },
+        { "Female hip-hop", 80601804087144 },
+        { "Attention Span", 86994568529028 },
+        { "Neon", 139674832083462 },
+        { "You broke my heart", 71792887446304 },
+        { "No name triad", 104949403812182 },
+        { "swan lake - first scene", 1844282512 },
+        { "tick tack", 122708070570064 },
+        { "stray", 120102295443063 },
+        { "from the start", 132701552263784 },
+        { "Du bist gut genug", 85462356235488 },
+        { "Alquimia phonk", 84242895424089 },
+        { "Number hardtek", 82696338249251 },
+        { "Headlock", 121327265405582 },
+        { "Bring me to life", 76585504240155 },
+        { "Push the feeling", 139601415006173 },
+        { "Do that thang", 87444008651767 },
+        { "Montagem xona", 112820802253117 },
+        { "Kiss me", 121052103423342 },
+        { "Want to love", 104846670980072 },
+        { "Sushi don't lie", 134713831368801 },
+        { "Walk Thru Hell", 129347668450718 },
+        { "Why U Watching Me", 101147960473587 },
+        { "Survival Mode", 122718811647509 },
+        { "Predator", 75075980497523 },
+        { "Grit flow", 136857220457638 },
+        { "Rush", 135549334341493 },
+        { "Playground", 139242395374944 },
+        { "Phantasm", 140736185536900 },
+        { "BTS I am", 72296998838492 },
+        { "Butterfly", 113827798391964 },
+        { "Calor Addicta", 104553495494221 },
+        { "Fire in the Sea", 126531123591839 },
+        { "Savage Morena", 124429500811259 },
+        { "Miku Miku", 112783541496955 },
+        { "Midzuki", 132015050363205 },
+        { "Summer", 118608937978267 },
+        { "Nom Nom Song", 85669172273758 },
+        { "Power Rapping", 135887503195853 },
+        { "Futuristic", 138973209512959 },
+        { "La Verite", 74638640183237 },
+        { "Mwen", 92311286066695 },
+        { "VIP Me", 1838028467 },
+        { "Party Light", 140673903204849 },
+        { "Electronics", 72996759431060 },
+        { "Mimic", 138601720994826 },
+        { "Love Party", 111957686450693 },
+        { "On & On", 95753669410931 },
+        { "Anxiety", 101483901475189 },
+        { "Boa Vibe Ubatuba", 139059061493558 },
+        { "Slip Away", 126152928520174 },
+        { "English Bus", 123268013026823 },
+        { "Moonlight", 99806916812608 },
+        { "Lava chicken", 139513937156213 },
+        { "Banana", 102975520303359 },
+        { "Dance baby", 92897348762924 },
+        { "Pika pizza", 110983583984884 },
+        { "Sigma chicken", 130832986658590 },
+        { "Chicken taco", 125319723179857 },
+        { "Tatata dj", 108102653769894 },
+        { "National", 1837477926 },
+        { "Tako time", 96983273102136 },
+        { "Vroom", 135700664095368 },
+        { "Ballerina", 137792703772031 },
+        { "Amigo", 137664729718494 },
+        { "Aprendo", 119367764127992 },
+        { "Aprendoendo", 119648987717456 },
+        { "Wukong chi", 139562074567825 },
+        { "La vaca", 109344986226522 },
+        { "Ep senor", 116916073884428 },
+        { "Jefe viber", 137163000412890 },
+        { "Dura dura", 82128742452472 },
+        { "Cumbia de", 140621779714208 },
+        { "Perreo dj", 136403924230666 },
+        { "Distant funk", 139597768443427 },
+        { "Estado funk", 74037429066236 },
+        { "Aliento funk", 75804727326702 },
+        { "Corpes funk", 140709876805704 },
+        { "Japan song", 96696595744289 },
+        { "Ella esta", 130183636188002 },
+        { "Latin fastt", 119193885947006 },
+        { "Latin fastt2", 83587785205900 },
+        { "Latin fastt3", 123529172126811 },
+        { "Latin fastt4", 89307636035955 },
+        { "Mockingbird (Best)", 114413637018398 },
+        { "See Tinh", 121242950842428 },
+        { "Work x Jerk drill", 102573267664123 },
+        { "Anime song", 73949570494586 },
+        { "Creepypasta", 80570097944142 },
+        { "DANSE", 112163139287560 },
+        { "Ultra instinct", 116730037880443 },
+        { "Dragon Ball theme", 107262355591095 },
+        { "JUDAS", 118314578679702 },
+        { "Vibrao-NoturnAa", 95799488312338 },
+        { "UNBROKEN", 78245555528140 },
+        { "Noite-clara", 91413983122467 },
+        { "HAPPY NATION", 135729266225081 },
+        { "VIRAL", 119821788900570 },
+        { "HOTEL ROOM", 79910195620356 },
+        { "Yuji jumping edit", 138410854139543 },
+        { "Sayoaru", 140655042547224 },
+        { "DUGDO 32232", 91402123330456 },
+        { "CSR", 117145619911051 },
+        { "RHG0 955", 135526249310486 },
+        { "Hztk 8021", 104704891783894 },
+        { "Nba 0821", 73644582356466 },
+        { "BJD 082", 86025746432291 },
+        { "Hk 0812", 87036550914354 },
+        { "Mth 0812", 92392677443258 },
+        { "Sept 0812", 79676350317353 },
+        { "VSM8722", 119123763600036 },
+        { "Kni 8021", 113369734140695 },
+        { "YSOLO 32832", 109333075326811 },
+        { "Gn 0812", 101767037951394 },
+        { "JJEM 328", 89239856475170 },
+        { "Mersty 0812", 138941904345345 },
+        { "EWG 432", 109717048713230 },
+        { "UNAMA 8012", 99421882578642 },
+        { "JNW 8612", 125005076899953 },
+        { "ADGS 822", 76538152754071 },
+        { "Fjws 8021", 81925136265081 },
+        { "DGFS623", 96915668633711 },
+        { "Aygirl 8021", 117786763550573 },
+        { "AKIC 328", 100107263329568 },
+        { "DSY 200", 106598961484471 },
+        { "JUMAPL 8233", 120558965833601 },
+        { "Mat 2180", 87871114354911 },
+        { "MTAOP 1109", 108015711845399 },
+        { "JSENV 39U3", 70721029947605 },
+        { "Kuhs 0812", 86116745813632 },
+        { "VZATE 9912", 101044343503776 },
+        { "Fragment", 103756576496390 },
+        { "PPFKT 3345", 119372546759640 },
+        { "Fxt 0812", 111741384472915 },
+        { "VipN 0812", 97150049302301 },
+        { "HJFA 0132", 128476360865867 },
+        { "LTK2823", 83080795792215 },
+        { "EWJ 2323", 118279080028781 },
+        { "CDY982", 96432600401567 },
+    } },
+    { cat = "Home", icon = "🏠", songs = {
+        { "Artheristic music", 85448747583995 },
+        { "kawachi traditional", 1842506077 },
+        { "Chinese moi", 1845920320 },
+        { "Chin souma", 1842505353 },
+        { "Lokang", 1845902902 },
+        { "Valiha", 1845902777 },
+        { "Homesick", 1845903288 },
+        { "Valiha vata", 1845902800 },
+        { "Buddist journey", 1845928644 },
+        { "Sad Violin", 8901234567 },
+        { "Childish Gambino - This Is America", 2062482384 },
+        { "China music", 132009956185123 },
+        { "China gittar", 106574722986476 },
+        { "Puppet", 1844789162 },
+        { "Piano fastt music", 139732156978834 },
+        { "Relax roblox", 1848354536 },
+        { "Roblox music", 1841647093 },
+        { "Tom Jerry", 1845756489 },
+        { "Western", 1836372816 },
+        { "Mission music", 90138209211366 },
+        { "Tripping music", 1841425774 },
+        { "Brainrot rap", 76212816224841 },
+        { "Arcade", 138005366034606 },
+        { "Divine", 134165818242100 },
+        { "Bamboo", 1839029322 },
+        { "Artistic", 9043851534 },
+        { "Happy friendship", 1839029545 },
+        { "HappyLand", 1839029058 },
+        { "Vasco gittar", 1841681664 },
+        { "Happy cactus", 140725984089213 },
+        { "Explosion", 140278004623742 },
+        { "Explosion bm", 139810215781954 },
+        { "Aaaugghh", 136680544819732 },
+        { "Bellll", 124543461907751 },
+        { "Retro kill", 7293523910 },
+        { "Hen screammm", 139836635302855 },
+        { "Man scream", 139639579473440 },
+        { "Sonic scream", 137518800301270 },
+        { "Uwu", 124356179581089 },
+        { "Metal sound", 139668725303708 },
+        { "Backroom sound", 126267754440216 },
+        { "Missile sound", 134741557832342 },
+        { "Sukuna laugh", 137836523944133 },
+        { "Slap sound", 122326309720555 },
+        { "Rawr sound", 88992506031748 },
+        { "Alarm sound", 104782770234546 },
+        { "Throw sound", 136263171450246 },
+        { "Girl cry sound", 9114397739 },
+        { "Girl crying sound", 9114397912 },
+        { "Crying 1", 7846566517 },
+        { "Crying 2", 140709322921181 },
+        { "Crying 3", 7014161416 },
+        { "Crying 4", 719695310 },
+        { "Crying 5", 16982775470 },
+        { "Crying 6", 9074532397 },
+        { "Crying 7", 97082311216935 },
+        { "Crying 8", 140426177710626 },
+        { "Crying 9", 132449758636198 },
+        { "Dog bark 1", 135016436724006 },
+        { "Dog bark 2", 6831408050 },
+        { "Dog bark 3", 99723552215501 },
+        { "Gun load", 138089881272812 },
+        { "Gun load 2", 17229758629 },
+        { "Ishowspeed bark", 74148075538177 },
+        { "Sukuna round", 114170722747439 },
+        { "Sukuna let's", 77472373004727 },
+        { "Omni man speech", 119848624752950 },
+        { "Girl cry 2", 9114397935 },
+        { "Wow sound", 136357088509992 },
+        { "Girl shy sound", 93739527256723 },
+        { "Animegirl kimochi sound", 127920805047354 },
+        { "Animegirl sound", 104078789691804 },
+        { "Anime laugh", 103966419660274 },
+        { "Laugh sound", 109263303377273 },
+        { "Goofy laugh", 133017003825496 },
+        { "Kill Sound 1", 6512108316 },
+        { "Kill Sound 2", 7274429332 },
+        { "Kill Sound 3", 6875023586 },
+        { "Android Notification Sound", 6073491164 },
+        { "Loud Jumpscare", 7236490488 },
+        { "Fart Meme", 4809574295 },
+        { "Allah", 91818552033653 },
+        { "Don't Blacklist Pls", 121765595888412 },
+        { "iPhone Alarm (Loud)", 4203251375 },
+        { "Extremely Loud Buzzer", 18865849300 },
+        { "Scary Scream", 3158269057 },
+        { "Scary Devilish Laugh", 7649721525 },
+        { "Loopable Alarm (Portal 2)", 224677815 },
+        { "Meltdown Alarm", 1575240108 },
+        { "Alarm Beep (Portal 2)", 418308086 },
+        { "DEFCON Nuclear Alarm", 675587093 },
+        { "ICBM Alarm", 243552660 },
+        { "Portal Alarm", 549313210 },
+        { "Scary Tic Tac Toe Jumpscare", 5710016194 },
+        { "Scary Laugh", 7854285068 },
+        { "unknown id1 Laugh", 18633296261 },
+        { "Kill Sound 4", 8551016315 },
+        { "Kill Sound 5", 7428795181 },
+        { "Kill Sound 6", 6011094380 },
+        { "Kill Sound 7", 8877570706 },
+        { "Kill Sound 8", 5578839573 },
+        { "Aaannn sound", 135062039022934 },
+        { "Hell noo sound", 105726690559537 },
+        { "Cringe sound", 140736374485942 },
+        { "Havvv sound", 140510675673683 },
+        { "Cat laugh sound", 133312610824902 },
+        { "Frog laugh sound", 140055886382926 },
+        { "Fahhh sound", 135545038339685 },
+        { "Dog laugh sound", 138890823173422 },
+        { "Goofy aahh sound", 128132519337195 },
+        { "Ooauuw sound", 137999428314899 },
+        { "Elephant sound", 138088459555467 },
+        { "Yipeee sound", 139201825172025 },
+        { "67 sound", 103561309094892 },
+        { "Bombo sound", 134317696087992 },
+        { "Meme sound", 136363496582889 },
+        { "Poop sound", 130990339683290 },
+        { "Victory sound", 124793974135748 },
+        { "Nom nom sound", 120816519859447 },
+        { "Punjabi sound", 107777742224971 },
+        { "What are you doing sound", 104901005057787 },
+        { "MOULAGA", 107750408029517 },
+        { "Yal aadra", 9046834455 },
+        { "Holy pop", 1835495594 },
+        { "Tutti amicu", 9039508321 },
+        { "Reunion", 9038472201 },
+        { "Funkyyy", 9045111419 },
+        { "Funn", 1841621422 },
+        { "Carefree", 9038463488 },
+        { "Military", 1842198487 },
+        { "Positive voice", 1836151681 },
+        { "I like your style", 1846611485 },
+        { "Breaking news", 86819169949071 },
+    } },
+    { cat = "Sounds", icon = "🔊", songs = {
+        { "TeriMakaBho#da", 129697356456437 },
+        { "No-No-No (Indian)", 121961116892477 },
+        { "UwU", 105577043687038 },
+        { "Senpai", 115498703521334 },
+        { "Kiss 💋", 118235447189969 },
+        { "Anime Ahh", 119651952208423 },
+        { "Ah", 121259252258118 },
+        { "Girl Evil Laugh", 134548905274433 },
+        { "Tom", 139694892021582 },
+        { "Slayy", 139740597178232 },
+        { "Scary", 140028279221307 },
+        { "Kitisan", 122462786517802 },
+        { "Flash", 123459967526974 },
+        { "The Hand erase", 132573001115155 },
+        { "Aishiteru-(ILoveYou)", 132952117418468 },
+        { "Msg Y'all Ahhhhwww", 134489447055645 },
+        { "Goofy Horn", 136188985418657 },
+        { "Faaahhhhh", 139999225792687 },
+        { "Shidouuu", 89016013924693 },
+        { "Jumpscare", 6201427049 },
+        { "Desi Gun", 3177712713 },
+        { "Laughing", 4767799547 },
+        { "Nya Zo", 8842446965 },
+        { "Chicken Sound", 117909139728666 },
+        { "Ladle GhopGhopGhop", 88622194255425 },
+        { "Monkey", 7196237097 },
+        { "Ahhhhh", 169664410 },
+        { "S-PunjabiMeme", 123161971384069 },
+        { "Sound (1)", 77446238713316 },
+        { "Sound (2)", 4575953237 },
+        { "S-Popopo", 108896377576102 },
+        { "S-SariRoti", 9075261161 },
+    } },
+}
+
+
+
+local DB_URL = "https://raw.githubusercontent.com/basementfox98/DBforS/main/songs.json"
+local DB_CACHE = "KnownMusic_songs_cache.json"
+local USE_ASSET_COVERS = true       
+local DB_ORDER = { "Requested", "Phonk", "Hindi", "Punjabi", "Bhojpuri", "Multi", "English", "Home", "Sounds" }
+local DB_ICONS = { Requested = "⭐", Phonk = "🎼", Hindi = "🎵", Punjabi = "🥁", Bhojpuri = "➿", Multi = "♾️", English = "🌎", Home = "🏠", Sounds = "🔊" }
+local DBSource = "built-in list"
+
+local function parseDB(raw)
+    local ok, data = pcall(function() return HttpService:JSONDecode(raw) end)
+    if not ok or type(data) ~= "table" then return nil end
+    local names, used = {}, {}
+    for _, n in ipairs(DB_ORDER) do
+        if data[n] then names[#names + 1] = n; used[n] = true end
+    end
+    local extra = {}
+    for n in pairs(data) do
+        if not used[n] then extra[#extra + 1] = n end
+    end
+    table.sort(extra)
+    for _, n in ipairs(extra) do names[#names + 1] = n end
+
+    local lib = {}
+    for _, n in ipairs(names) do
+        local list = data[n]
+        if type(list) == "table" then
+            local songs = {}
+            for _, e in ipairs(list) do
+                if type(e) == "table" then
+                    local name = e.N or e.n or e.Name or e.name
+                    local id = tonumber(e.ID or e.Id or e.id)
+                    if not id then
+                        
+                        for k, v in pairs(e) do
+                            if k ~= "N" and k ~= "n" and tonumber(v) and #tostring(v) >= 6 then id = tonumber(v) break end
+                        end
+                    end
+                    if name and id then songs[#songs + 1] = { tostring(name), id } end
+                end
+            end
+            if #songs > 0 then lib[#lib + 1] = { cat = n, icon = DB_ICONS[n] or "🎶", songs = songs } end
+        end
+    end
+    if #lib == 0 then return nil end
+    return lib
+end
+
+local function httpGet(url)
+    local ok, res = pcall(function() return game:HttpGet(url) end)
+    if ok and type(res) == "string" and #res > 2 then return res end
+    ok, res = pcall(function()
+        local req = request or http_request or (syn and syn.request) or (http and http.request)
+        if not req then return nil end
+        local r = req({ Url = url, Method = "GET" })
+        return r and r.Body
+    end)
+    if ok and type(res) == "string" and #res > 2 then return res end
+    ok, res = pcall(function() return HttpService:GetAsync(url) end)
+    if ok and type(res) == "string" and #res > 2 then return res end
+    return nil
+end
+
+do
+    local raw = httpGet(DB_URL .. "?t=" .. os.time())
+    local lib = raw and parseDB(raw)
+    if lib then
+        DBSource = "online database"
+        pcall(function() if writefile then writefile(DB_CACHE, raw) end end)
+    else
+        pcall(function()
+            if isfile and isfile(DB_CACHE) then
+                lib = parseDB(readfile(DB_CACHE))
+                if lib then DBSource = "cached database" end
+            end
+        end)
+    end
+    if lib then LIBRARY = lib end
+end
+
+
+local connections = {}
+local function bind(signal, fn)
+    local c = signal:Connect(fn)
+    connections[#connections + 1] = c
+    return c
+end
+
+local function new(class, props, parent)
+    local o = Instance.new(class)
+    for k, v in pairs(props or {}) do o[k] = v end
+    if parent then o.Parent = parent end
+    return o
+end
+local function corner(o, r)
+    return new("UICorner", { CornerRadius = (typeof(r) == "UDim") and r or UDim.new(0, r or 8) }, o)
+end
+local function stroke(o, color, thick, trans)
+    return new("UIStroke", { Color = color, Thickness = thick or 1, Transparency = trans or 0, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, o)
+end
+local function gradient(o, c0, c1, rot)
+    return new("UIGradient", { Color = ColorSequence.new(c0, c1), Rotation = rot or 90 }, o)
+end
+local function tween(o, t, props, style, dir)
+    local tw = TweenService:Create(o, TweenInfo.new(t, style or Enum.EasingStyle.Quad, dir or Enum.EasingDirection.Out), props)
+    tw:Play()
+    return tw
+end
+local function rgb(r, g, b) return Color3.fromRGB(r, g, b) end
+local function fmt(t)
+    t = math.max(0, math.floor(t))
+    return string.format("%d:%02d", math.floor(t / 60), t % 60)
+end
+local function hashStr(s)
+    local h = 5381
+    for i = 1, #s do h = (h * 33 + s:byte(i)) % 2147483647 end
+    return h
+end
+
+local THEME = {
+    Panel = rgb(16, 20, 26),
+    Row = rgb(26, 31, 38),
+    Text = rgb(240, 240, 245),
+    Sub = rgb(150, 158, 170),
+    Accent = rgb(200, 32, 38),
+}
+
+
+local SAVE_FILE = "KnownMusic_Data.json"
+local Saved = { favs = {} }
+pcall(function()
+    if isfile and isfile(SAVE_FILE) then
+        local d = HttpService:JSONDecode(readfile(SAVE_FILE))
+        if type(d) == "table" then Saved = d; Saved.favs = Saved.favs or {} end
+    end
+end)
+local saveQueued = false
+local State 
+local function save()
+    if saveQueued then return end
+    saveQueued = true
+    task.delay(1, function()
+        saveQueued = false
+        pcall(function()
+            if writefile and State then
+                Saved.volume, Saved.mode, Saved.loop = State.Volume, State.Mode, State.Loop
+                Saved.shuffle, Saved.autoNext = State.Shuffle, State.AutoNext
+                writefile(SAVE_FILE, HttpService:JSONEncode(Saved))
+            end
+        end)
+    end)
+end
+
+
+local Categories = {}   
+local AllSongs, seen = {}, {}
+for _, c in ipairs(LIBRARY) do
+    local cat = { name = c.cat, icon = c.icon, songs = {} }
+    for _, s in ipairs(c.songs) do
+        local song = { name = s[1], id = s[2], cat = c.cat }
+        local h = (hashStr(song.name .. tostring(song.id)) % 360) / 360
+        song.hue = h
+        song.color = Color3.fromHSV(h, 0.78, 0.82)
+        song.dark = Color3.fromHSV(h, 0.85, 0.25)
+        cat.songs[#cat.songs + 1] = song
+        if not seen[song.id] then
+            seen[song.id] = true
+            AllSongs[#AllSongs + 1] = song
+        end
+    end
+    Categories[#Categories + 1] = cat
+end
+
+local urlCache = {}
+local function coverRaw(song)
+    local v = COVERS[song.name] or COVERS[song.id]
+    if v == nil and USE_ASSET_COVERS and type(song.id) == "number" and song.id > 0 then
+        v = "rbxthumb://type=Asset&id=" .. string.format("%d", song.id) .. "&w=420&h=420"
+    end
+    return v
+end
+
+local function getCoverImage(song, cb)
+    local v = coverRaw(song)
+    if v == nil then return nil end
+    if type(v) == "number" then return "rbxassetid://" .. v end
+    if type(v) ~= "string" then return nil end
+    if v:match("^https?://") then
+        if urlCache[v] then return urlCache[v] end
+        task.spawn(function()
+            local ok, res = pcall(function()
+                local folder = "KnownMusic_cache"
+                local path = folder .. "/" .. hashStr(v) .. ".png"
+                if makefolder and isfolder and not isfolder(folder) then makefolder(folder) end
+                if not isfile(path) then writefile(path, game:HttpGet(v)) end
+                return (getcustomasset or getsynasset)(path)
+            end)
+            if ok and res then urlCache[v] = res; cb(res) end
+        end)
+        return nil
+    end
+    return v
+end
+
+
+State = {
+    Current = nil, Queue = {}, QueueIndex = 0,
+    Playing = false, Paused = false, Loading = false,
+    Mode = "pass", Loop = Saved.loop or "off",
+    Shuffle = Saved.shuffle or false, AutoNext = Saved.autoNext ~= false,
+    Volume = Saved.volume or 50, Muted = false,
+    StartClock = 0, PausedAt = 0, Length = 0, Token = 0, EndFired = false,
+}
+
+local snd = new("Sound", { Name = "KM_Sound", Volume = 0, Looped = false }, SoundService)
+
+local function getRE() return ReplicatedStorage:FindFirstChild("RE") end
+
+local function remotePlay(id)
+    id = tostring(id)
+    State.LastRemote = os.clock()
+    pcall(function()
+        local RE = getRE()
+        if not RE then return end
+        local h = RE:FindFirstChild("1Player1sHous1e")
+        if h then h:FireServer("PickHouseMusicText", id, nil, true) end
+        local c = RE:FindFirstChild("1Player1sCa1r")
+        if c then
+            c:FireServer("Music", id, nil, true)
+            c:FireServer("VehicleMusicText", id, nil, true)
+        end
+        local s = RE:FindFirstChild("1NoMoto1rVehicle1s")
+        if s then s:FireServer("PickingScooterMusicText", id, nil, true) end
+        local pt = RE:FindFirstChild("PlayerToolEvent")
+        if pt then pt:FireServer("ToolMusicText", id, nil, true) end
+        local p = RE:FindFirstChild("Props")
+        if p then p:FireServer("PropMusicText", id, nil, true) end
+        local hr = RE:FindFirstChild("1Hors1eRemot1e")
+        if hr then hr:FireServer("HorseMusicText", id, nil, true) end
+    end)
+end
+
+local function findVolumeRemote()
+    local ok, r = pcall(function()
+        local o = LocalPlayer.PlayerGui
+        for _, n in ipairs({ "MainGUIHandler", "MainAudio", "Catalog", "Header", "VolumeContainer", "VolumeChangeRequest" }) do
+            o = o:FindFirstChild(n)
+            if not o then return nil end
+        end
+        return o
+    end)
+    return ok and r or nil
+end
+
+local volSendId = 0
+local function applyVolume()
+    local v = State.Muted and 0 or State.Volume
+    if State.Mode == "local" then
+        snd.Volume = v / 100 * 6
+    else
+        snd.Volume = 0
+        volSendId = volSendId + 1
+        local id = volSendId
+        task.delay(0.25, function()
+            if id ~= volSendId then return end
+            local r = findVolumeRemote()
+            if r then pcall(function() r:FireServer(math.max(1, v)) end) end
+        end)
+    end
+end
+
+local UI = {}   
+
+local function elapsed()
+    if State.Paused then return State.PausedAt end
+    if not State.Playing then return 0 end
+    if State.Mode == "local" then return snd.TimePosition end
+    return os.clock() - State.StartClock
+end
+
+local Player = {}
+function Player.Play(song, list, idx)
+    if not song then return end
+    State.Token = State.Token + 1
+    local token = State.Token
+    State.Current = song
+    if list then
+        local copy = {}
+        for i, s in ipairs(list) do copy[i] = s end
+        list = copy
+        State.Queue = list
+        State.QueueIndex = idx or 1
+        if list[State.QueueIndex] ~= song then
+            for i, s in ipairs(list) do if s == song then State.QueueIndex = i break end end
+        end
+    end
+    State.Playing, State.Paused, State.Loading = false, false, true
+    State.EndFired, State.Length, State.PausedAt = false, 0, 0
+    UI.SongChanged(song)
+
+    snd:Stop()
+    snd.SoundId = "rbxassetid://" .. tostring(song.id)
+    snd.TimePosition = 0
+    snd.Looped = (State.Mode == "local" and State.Loop == "one")
+    applyVolume()
+    if State.Mode == "pass" then remotePlay(song.id) else snd:Play() end
+
+    task.spawn(function()
+        local t0 = os.clock()
+        while not snd.IsLoaded and os.clock() - t0 < 4 do task.wait(0.1) end
+        local rest = 0.8 - (os.clock() - t0)
+        if rest > 0 then task.wait(rest) end
+        if token ~= State.Token then return end
+        State.Length = snd.IsLoaded and snd.TimeLength or 0
+        State.Loading, State.Playing = false, true
+        State.StartClock = os.clock()
+        UI.Refresh()
+    end)
+end
+
+function Player.Pause()
+    if not State.Current or State.Loading or not State.Playing then return end
+    State.PausedAt = elapsed()
+    State.Playing, State.Paused = false, true
+    if State.Mode == "local" then snd:Pause() else remotePlay("0") end
+    UI.Refresh()
+end
+
+function Player.Resume()
+    if not State.Paused then return end
+    if State.Mode == "local" then
+        snd:Resume()
+        State.Playing, State.Paused = true, false
+        UI.Refresh()
+    else
+        Player.Play(State.Current) 
+    end
+end
+
+function Player.Stop()
+    State.Token = State.Token + 1
+    State.Playing, State.Paused, State.Loading = false, false, false
+    State.PausedAt = 0
+    snd:Stop()
+    if State.Mode == "pass" then remotePlay("0") end
+    UI.Refresh()
+end
+
+function Player.Step(dir, auto)
+    local q = State.Queue
+    if #q == 0 then return end
+    local i = State.QueueIndex
+    if State.Shuffle and #q > 1 then
+        local n = i
+        while n == i do n = math.random(1, #q) end
+        i = n
+    else
+        i = i + dir
+        if i > #q or i < 1 then
+            if auto and State.Loop ~= "all" then Player.Stop() return end
+            i = (dir > 0) and 1 or #q
+        end
+    end
+    Player.Play(q[i], q, i)
+end
+
+function Player.OnPlayKey()
+    if State.Paused then Player.Resume()
+    elseif State.Playing or State.Loading then return
+    elseif State.Current then Player.Play(State.Current)
+    elseif #State.Queue > 0 then Player.Play(State.Queue[1], State.Queue, 1)
+    elseif UI.Shown and #UI.Shown > 0 then Player.Play(UI.Shown[1], UI.Shown, 1) end
+end
+
+local function handleEnd()
+    if State.Loop == "one" then Player.Play(State.Current)
+    elseif State.AutoNext or State.Loop == "all" then Player.Step(1, true)
+    else Player.Stop() end
+end
+
+
+local gui = new("ScreenGui", { Name = "KnownMusic", ResetOnSpawn = false, IgnoreGuiInset = true, DisplayOrder = 999, ZIndexBehavior = Enum.ZIndexBehavior.Sibling })
+do
+    local ok = pcall(function() gui.Parent = (gethui and gethui()) or game:GetService("CoreGui") end)
+    if not ok or not gui.Parent then gui.Parent = LocalPlayer:WaitForChild("PlayerGui") end
+end
+
+local OPEN_W, OPEN_H = 660, 440
+local PILL_W, PILL_H = 250, 38
+local R_OPEN, R_PILL = 30, 19
+local CARD, CARD_STEP, CARD_N = 160, 70, 9
+local CX, CY = OPEN_W / 2, 98
+
+local isOpen = false
+local pos, target = 1, 1          
+local Shown = {}
+UI.Shown = Shown
+local currentFilter = "All"
+local dirtyFocus = true
+local introGui, introSnd           
+local setOpen, overlay            
+
+local function isFav(song) return Saved.favs[tostring(song.id)] == true end
+local function focusIdx() return math.clamp(math.floor(pos + 0.5), 1, math.max(#Shown, 1)) end
+
+
+local function newCoverView(parent, cornerR, minimal)
+    local root = new("Frame", { BackgroundColor3 = rgb(30, 30, 34), BorderSizePixel = 0, ClipsDescendants = true }, parent)
+    corner(root, cornerR or 6)
+    local grad = gradient(root, rgb(40, 40, 50), rgb(90, 40, 120), 35)
+    local sun = new("Frame", { Size = UDim2.fromScale(0.55, 0.55), Position = UDim2.fromScale(0.58, 0.42), BackgroundColor3 = rgb(255, 255, 255), BackgroundTransparency = 0.6, BorderSizePixel = 0 }, root)
+    corner(sun, 999)
+    new("UIAspectRatioConstraint", { AspectRatio = 1 }, sun)
+    local s1 = new("Frame", { Size = UDim2.fromScale(1, 0.035), Position = UDim2.fromScale(0, 0.62), BackgroundColor3 = rgb(255, 255, 255), BackgroundTransparency = 0.65, BorderSizePixel = 0 }, root)
+    local s2 = new("Frame", { Size = UDim2.fromScale(1, 0.035), Position = UDim2.fromScale(0, 0.70), BackgroundColor3 = rgb(255, 255, 255), BackgroundTransparency = 0.75, BorderSizePixel = 0 }, root)
+    local title = new("TextLabel", {
+        Position = UDim2.fromScale(0.07, 0.08), Size = UDim2.fromScale(0.86, 0.5), BackgroundTransparency = 1,
+        Font = Enum.Font.GothamBlack, TextColor3 = rgb(255, 255, 255), TextScaled = true, TextWrapped = true,
+        TextXAlignment = Enum.TextXAlignment.Left, TextYAlignment = Enum.TextYAlignment.Top, TextStrokeTransparency = 0.75, Text = "",
+    }, root)
+    new("UITextSizeConstraint", { MaxTextSize = 30, MinTextSize = 3 }, title)
+    local sub = new("TextLabel", {
+        Position = UDim2.fromScale(0.07, 0.8), Size = UDim2.fromScale(0.86, 0.14), BackgroundTransparency = 1,
+        Font = Enum.Font.GothamBold, TextColor3 = rgb(255, 255, 255), TextTransparency = 0.25, TextScaled = true,
+        TextXAlignment = Enum.TextXAlignment.Left, Text = "",
+    }, root)
+    new("UITextSizeConstraint", { MaxTextSize = 13, MinTextSize = 2 }, sub)
+    local img = new("ImageLabel", { Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, ScaleType = Enum.ScaleType.Crop, Visible = false, ZIndex = 2 }, root)
+    corner(img, cornerR or 6)
+    if minimal then
+        sun.Visible, s1.Visible, s2.Visible, title.Visible, sub.Visible = false, false, false, false, false
+    end
+
+    local view = { Root = root, Song = nil }
+    function view.Set(song)
+        view.Song = song
+        if not song then
+            title.Text, sub.Text = "", ""
+            img.Visible = false
+            return
+        end
+        grad.Color = ColorSequence.new(song.dark, song.color)
+        title.Text = string.upper(song.name)
+        sub.Text = string.upper(song.cat) .. "  •  SIDE A"
+        local function setImg(i)
+            if view.Song == song then img.Image = i; img.Visible = true end
+        end
+        local i = getCoverImage(song, setImg)
+        if i then img.Image = i; img.Visible = true else img.Visible = false end
+    end
+    return view
+end
+
+
+local island = new("Frame", {
+    Name = "Island", AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, -70),
+    Size = UDim2.fromOffset(PILL_W, PILL_H), BackgroundColor3 = rgb(0, 0, 0), BorderSizePixel = 0, Active = true,
+}, gui)
+local islandCorner = corner(island, R_PILL)
+local islandStroke = stroke(island, THEME.Accent, 1.5, 0.88)
+local uiScale = new("UIScale", {}, island)
+
+local clip = new("CanvasGroup", { Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, BorderSizePixel = 0 }, island)
+local clipCorner = corner(clip, R_PILL)
+
+
+local glow = new("Frame", { Size = UDim2.fromScale(1, 1), BackgroundColor3 = THEME.Accent, BorderSizePixel = 0 }, clip)
+new("UIGradient", {
+    Rotation = 90,
+    Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.62), NumberSequenceKeypoint.new(0.75, 0.92), NumberSequenceKeypoint.new(1, 1) }),
+}, glow)
+
+local function setRadius(r, t)
+    tween(islandCorner, t, { CornerRadius = UDim.new(0, r) })
+    tween(clipCorner, t, { CornerRadius = UDim.new(0, r) })
+end
+
+local function targetScale(open)
+    local cam = workspace.CurrentCamera
+    local vp = cam and cam.ViewportSize or Vector2.new(1280, 720)
+    if open then
+        return math.clamp(math.min(vp.X * 0.96 / OPEN_W, (vp.Y - 30) / (OPEN_H + 14)), 0.35, 1.1)
+    end
+    return math.clamp(vp.X / 700, 0.75, 1.1)
+end
+uiScale.Scale = targetScale(false)
+if workspace.CurrentCamera then
+    bind(workspace.CurrentCamera:GetPropertyChangedSignal("ViewportSize"), function() uiScale.Scale = targetScale(isOpen) end)
+end
+
+
+local miniView = new("CanvasGroup", { Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, BorderSizePixel = 0 }, clip)
+local miniThumb = newCoverView(miniView, 8, true)
+miniThumb.Root.AnchorPoint = Vector2.new(0, 0.5)
+miniThumb.Root.Position = UDim2.new(0, 5, 0.5, 0)
+miniThumb.Root.Size = UDim2.fromOffset(28, 28)
+local miniTitle = new("TextLabel", {
+    Position = UDim2.fromOffset(42, 0), Size = UDim2.new(1, -90, 1, -4), BackgroundTransparency = 1, Text = "Known Music",
+    Font = Enum.Font.GothamBold, TextSize = 13, TextColor3 = THEME.Text, TextXAlignment = Enum.TextXAlignment.Left, TextTruncate = Enum.TextTruncate.AtEnd,
+}, miniView)
+local eq = new("Frame", { AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, -14, 0.5, -1), Size = UDim2.fromOffset(25, 16), BackgroundTransparency = 1 }, miniView)
+local eqBars = {}
+for i = 1, 4 do
+    local b = new("Frame", { AnchorPoint = Vector2.new(0, 1), Position = UDim2.new(0, (i - 1) * 7, 1, 0), Size = UDim2.new(0, 4, 0.18, 0), BackgroundColor3 = THEME.Accent, BorderSizePixel = 0 }, eq)
+    corner(b, 2)
+    eqBars[i] = b
+end
+local miniProgBG = new("Frame", { AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 1, -2), Size = UDim2.new(1, -36, 0, 2), BackgroundColor3 = rgb(50, 52, 60), BorderSizePixel = 0 }, miniView)
+corner(miniProgBG, 99)
+local miniProgFill = new("Frame", { Size = UDim2.fromScale(0, 1), BackgroundColor3 = THEME.Accent, BorderSizePixel = 0 }, miniProgBG)
+corner(miniProgFill, 99)
+
+local miniHit = new("TextButton", { Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, Text = "", ZIndex = 10 }, island)
+
+
+local bigView = new("CanvasGroup", {
+    AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 0), Size = UDim2.fromOffset(OPEN_W, OPEN_H),
+    BackgroundTransparency = 1, BorderSizePixel = 0, Visible = false, GroupTransparency = 1,
+}, clip)
+
+
+local function topBtn(text, x)
+    local b = new("TextButton", {
+        Position = UDim2.fromOffset(x, 14), Size = UDim2.fromOffset(28, 28), BackgroundColor3 = rgb(255, 255, 255), BackgroundTransparency = 0.9,
+        Text = text, Font = Enum.Font.GothamBold, TextSize = 15, TextColor3 = THEME.Text, AutoButtonColor = true,
+    }, bigView)
+    corner(b, 99)
+    return b
+end
+local gearBtn = topBtn("⚙", 14)
+local collapseBtn = topBtn("–", 618)
+local titleBtn = new("TextButton", {
+    Position = UDim2.fromOffset(52, 14), Size = UDim2.fromOffset(132, 28), BackgroundTransparency = 1, Text = "KNOWN MUSIC",
+    Font = Enum.Font.GothamBlack, TextSize = 17, TextColor3 = THEME.Text, TextXAlignment = Enum.TextXAlignment.Left, AutoButtonColor = false,
+}, bigView)
+
+UI.ModeChip = new("TextButton", {
+    Position = UDim2.fromOffset(190, 14), Size = UDim2.fromOffset(142, 28), BackgroundColor3 = THEME.Accent, BackgroundTransparency = 0.1,
+    Text = "🎵 Music Pass ON", Font = Enum.Font.GothamBold, TextSize = 11, TextColor3 = THEME.Text, AutoButtonColor = true,
+}, bigView)
+corner(UI.ModeChip, 99)
+
+local search = new("TextBox", {
+    Position = UDim2.fromOffset(340, 14), Size = UDim2.fromOffset(232, 28), BackgroundColor3 = rgb(30, 34, 42), BackgroundTransparency = 0.1,
+    PlaceholderText = "🔍 Search songs...", PlaceholderColor3 = THEME.Sub, Text = "", TextColor3 = THEME.Text, Font = Enum.Font.GothamMedium,
+    TextSize = 13, ClearTextOnFocus = false, TextXAlignment = Enum.TextXAlignment.Left,
+}, bigView)
+corner(search, 8)
+new("UIPadding", { PaddingLeft = UDim.new(0, 8), PaddingRight = UDim.new(0, 8) }, search)
+
+local chipBar = new("ScrollingFrame", {
+    Position = UDim2.fromOffset(20, 52), Size = UDim2.fromOffset(620, 26), BackgroundTransparency = 1, BorderSizePixel = 0,
+    ScrollBarThickness = 0, ScrollingDirection = Enum.ScrollingDirection.X, AutomaticCanvasSize = Enum.AutomaticSize.X, CanvasSize = UDim2.new(),
+}, bigView)
+new("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, Padding = UDim.new(0, 6), SortOrder = Enum.SortOrder.LayoutOrder }, chipBar)
+
+
+local toastF = new("Frame", { AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 1, -8), Size = UDim2.fromOffset(260, 22), BackgroundColor3 = rgb(0, 0, 0), BackgroundTransparency = 1, ZIndex = 30 }, bigView)
+corner(toastF, 99)
+local toastT = new("TextLabel", { Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, Text = "", Font = Enum.Font.GothamMedium, TextSize = 12, TextColor3 = THEME.Text, TextTransparency = 1, ZIndex = 31 }, toastF)
+local toastId = 0
+local function toast(text)
+    toastId = toastId + 1
+    local id = toastId
+    toastT.Text = text
+    toastF.BackgroundTransparency = 0.25
+    toastT.TextTransparency = 0
+    task.delay(2, function()
+        if id == toastId then
+            tween(toastF, 0.3, { BackgroundTransparency = 1 })
+            tween(toastT, 0.3, { TextTransparency = 1 })
+        end
+    end)
+end
+
+
+local WHITE = rgb(255, 255, 255)
+local function tri(parent, dir, h, cx, cy)   
+    local w = h / 2
+    local holder = new("Frame", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(cx, cy), Size = UDim2.fromOffset(w, h), BackgroundTransparency = 1, ClipsDescendants = true }, parent)
+    local s = h / math.sqrt(2)
+    new("Frame", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(dir == 1 and 0 or w, h / 2), Size = UDim2.fromOffset(s, s), Rotation = 45, BackgroundColor3 = WHITE, BorderSizePixel = 0 }, holder)
+    return holder
+end
+local function rect(parent, cx, cy, w, h, r)
+    local f = new("Frame", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(cx, cy), Size = UDim2.fromOffset(w, h), BackgroundColor3 = WHITE, BorderSizePixel = 0 }, parent)
+    corner(f, r or 1)
+    return f
+end
+
+
+local stage = new("Frame", { Position = UDim2.fromOffset(0, 86), Size = UDim2.fromOffset(OPEN_W, 196), BackgroundTransparency = 1, ClipsDescendants = true }, bigView)
+local stageHit = new("TextButton", { Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, Text = "", ZIndex = 1 }, stage)
+
+local stageDrag = nil
+local justDragged = false
+local function stageBegin(input)
+    if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+        stageDrag = { x = input.Position.X, start = target, moved = false }
+        justDragged = false
+    end
+end
+bind(stageHit.InputBegan, stageBegin)
+
+local cards = {}
+for i = 1, CARD_N do
+    local f = new("Frame", { AnchorPoint = Vector2.new(0.5, 0.5), Size = UDim2.fromOffset(CARD, CARD), BackgroundColor3 = rgb(20, 20, 24), BorderSizePixel = 0, Visible = false }, stage)
+    corner(f, 12)
+    local cv = newCoverView(f, 12)
+    cv.Root.Size = UDim2.fromScale(1, 1)
+    local dim = new("Frame", { Size = UDim2.fromScale(1, 1), BackgroundColor3 = rgb(0, 0, 0), BackgroundTransparency = 1, BorderSizePixel = 0, ZIndex = 5 }, f)
+    corner(dim, 12)
+    local st = stroke(f, rgb(255, 255, 255), 2, 1)
+    local btn = new("TextButton", { Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, Text = "", ZIndex = 6 }, f)
+    local card = { Frame = f, Cover = cv, Dim = dim, Stroke = st, Song = nil, Idx = 0 }
+    bind(btn.InputBegan, stageBegin)
+    btn.Activated:Connect(function()
+        if justDragged then justDragged = false return end
+        if not card.Song then return end
+        if card.Idx == focusIdx() then
+            Player.Play(card.Song, Shown, card.Idx)
+        else
+            target = card.Idx
+        end
+    end)
+    cards[i] = card
+end
+
+local function layoutCard(card, d)
+    local ad = math.abs(d)
+    local sgn = d < 0 and -1 or 1
+    local near = math.min(ad, 1)
+    local far = math.max(ad - 1, 0)
+    local s = 1 - 0.28 * near - 0.06 * far
+    local h = CARD * s
+    local w = h * (1 - 0.34 * near)
+    local x = CX + sgn * (near * 120 + far * 50)
+    local f = card.Frame
+    f.Size = UDim2.fromOffset(w, h)
+    f.Position = UDim2.fromOffset(x, CY)
+    f.ZIndex = 20 - math.floor(ad * 3)
+    card.Dim.BackgroundTransparency = 1 - math.min(ad * 0.2, 0.95)
+    f.Visible = true
+end
+
+function UI.RenderStage()
+    if not isOpen then return end
+    local base = math.floor(pos + 0.5)
+    local used = {}
+    for off = -4, 4 do
+        local idx = base + off
+        local song = Shown[idx]
+        if song then
+            local card = cards[(idx - 1) % CARD_N + 1]
+            used[card] = true
+            card.Idx, card.Song = idx, song
+            if card.Cover.Song ~= song then card.Cover.Set(song) end
+            layoutCard(card, idx - pos)
+            local active = State.Current and State.Current.id == song.id
+            card.Stroke.Color = song.color
+            card.Stroke.Transparency = active and 0.05 or 1
+        end
+    end
+    for _, c in ipairs(cards) do
+        if not used[c] then c.Frame.Visible = false; c.Song = nil end
+    end
+end
+
+local function stepTarget(dir)
+    local n = #Shown
+    if n == 0 then return end
+    target = math.clamp(math.floor(target + 0.5) + dir, 1, n)
+end
+local function arrow(x, dir)
+    local b = new("TextButton", {
+        AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.fromOffset(x, CY), Size = UDim2.fromOffset(30, 30), BackgroundColor3 = rgb(255, 255, 255),
+        BackgroundTransparency = 0.88, Text = "", ZIndex = 40, AutoButtonColor = true,
+    }, stage)
+    corner(b, UDim.new(0.5, 0))
+    tri(b, dir, 12, 15 + dir, 15)
+    b.Activated:Connect(function() stepTarget(dir) end)
+end
+arrow(12, -1)
+arrow(OPEN_W - 42, 1)
+
+
+local counter = new("TextLabel", { Position = UDim2.fromOffset(18, 292), Size = UDim2.fromOffset(100, 20), BackgroundTransparency = 1, Text = "", Font = Enum.Font.GothamMedium, TextSize = 12, TextColor3 = THEME.Sub, TextXAlignment = Enum.TextXAlignment.Left }, bigView)
+local focusTitle = new("TextLabel", { Position = UDim2.fromOffset(130, 286), Size = UDim2.fromOffset(400, 30), BackgroundTransparency = 1, Text = "", Font = Enum.Font.GothamBlack, TextSize = 22, TextColor3 = THEME.Text, TextTruncate = Enum.TextTruncate.AtEnd }, bigView)
+local focusSub = new("TextLabel", { Position = UDim2.fromOffset(130, 316), Size = UDim2.fromOffset(400, 16), BackgroundTransparency = 1, Text = "", Font = Enum.Font.GothamMedium, TextSize = 12, TextColor3 = THEME.Sub }, bigView)
+local heartBtn = new("TextButton", { Position = UDim2.fromOffset(606, 288), Size = UDim2.fromOffset(34, 34), BackgroundTransparency = 1, Text = "♥", Font = Enum.Font.GothamBold, TextSize = 24, TextColor3 = rgb(110, 116, 128) }, bigView)
+
+local lastFocus = -1
+local function updateFocus()
+    local n = #Shown
+    local fi = (n > 0) and focusIdx() or 0
+    if fi == lastFocus and not dirtyFocus then return end
+    lastFocus, dirtyFocus = fi, false
+    local song = Shown[fi]
+    if song then
+        local playing = State.Current and State.Current.id == song.id
+        focusTitle.Text = song.name
+        focusSub.Text = song.cat .. (playing and "  •  ♪ Now playing" or "")
+        counter.Text = fi .. " / " .. n
+        heartBtn.TextColor3 = isFav(song) and rgb(255, 80, 110) or rgb(110, 116, 128)
+        heartBtn.Visible = true
+    else
+        focusTitle.Text = (currentFilter == "♥") and "No favourites yet" or "No songs found"
+        focusSub.Text = ""
+        counter.Text = "0 / 0"
+        heartBtn.Visible = false
+    end
+end
+
+
+local timeL = new("TextLabel", { Position = UDim2.fromOffset(14, 338), Size = UDim2.fromOffset(46, 14), BackgroundTransparency = 1, Text = "0:00", Font = Enum.Font.GothamMedium, TextSize = 11, TextColor3 = THEME.Sub, TextXAlignment = Enum.TextXAlignment.Left }, bigView)
+local timeR = new("TextLabel", { Position = UDim2.fromOffset(600, 338), Size = UDim2.fromOffset(46, 14), BackgroundTransparency = 1, Text = "--:--", Font = Enum.Font.GothamMedium, TextSize = 11, TextColor3 = THEME.Sub, TextXAlignment = Enum.TextXAlignment.Right }, bigView)
+local barBG = new("Frame", { Position = UDim2.fromOffset(64, 343), Size = UDim2.fromOffset(532, 4), BackgroundColor3 = rgb(50, 54, 62), BorderSizePixel = 0 }, bigView)
+corner(barBG, 99)
+local barFill = new("Frame", { Size = UDim2.fromScale(0, 1), BackgroundColor3 = THEME.Accent, BorderSizePixel = 0 }, barBG)
+corner(barFill, 99)
+
+
+local function onPlayPressed()
+    if State.Playing then Player.Pause()
+    elseif State.Paused then Player.Resume()
+    elseif State.Loading then return
+    else
+        local song = Shown[focusIdx()]
+        if song then Player.Play(song, Shown, focusIdx())
+        elseif State.Current then Player.Play(State.Current) end
+    end
+end
+
+local ctrl = new("Frame", { Position = UDim2.fromOffset(0, 358), Size = UDim2.fromOffset(OPEN_W, 52), BackgroundTransparency = 1 }, bigView)
+new("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, HorizontalAlignment = Enum.HorizontalAlignment.Center, VerticalAlignment = Enum.VerticalAlignment.Center, Padding = UDim.new(0, 10), SortOrder = Enum.SortOrder.LayoutOrder }, ctrl)
+local function ctrlBtn(order, w, h, text, tsize, cb)
+    local b = new("TextButton", {
+        LayoutOrder = order, Size = UDim2.fromOffset(w, h), BackgroundColor3 = rgb(32, 36, 44), Text = text,
+        Font = Enum.Font.GothamBold, TextSize = tsize, TextColor3 = THEME.Text, AutoButtonColor = false,
+    }, ctrl)
+    corner(b, UDim.new(0.5, 0))   
+    b.Activated:Connect(cb)
+    return b
+end
+local shuffleBtn = ctrlBtn(1, 58, 26, "SHUFFLE", 10, function()
+    State.Shuffle = not State.Shuffle
+    toast(State.Shuffle and "Shuffle on" or "Shuffle off")
+    save(); UI.Refresh()
+end)
+local prevBtn = ctrlBtn(2, 40, 40, "", 13, function() Player.Step(-1, false) end)
+tri(prevBtn, -1, 14, 22, 20)
+rect(prevBtn, 16, 20, 3, 14, 1)
+local stopBtn = ctrlBtn(3, 36, 36, "", 13, function() Player.Stop() end)
+rect(stopBtn, 18, 18, 12, 12, 3)
+local playBtn = ctrlBtn(4, 52, 52, "", 16, onPlayPressed)
+local playIcon = tri(playBtn, 1, 20, 27, 26)
+local pauseIcon = new("Frame", { Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, Visible = false }, playBtn)
+rect(pauseIcon, 20, 26, 5, 18, 2)
+rect(pauseIcon, 32, 26, 5, 18, 2)
+local nextBtn = ctrlBtn(5, 40, 40, "", 13, function() Player.Step(1, false) end)
+tri(nextBtn, 1, 14, 18, 20)
+rect(nextBtn, 24, 20, 3, 14, 1)
+local loopBtn = ctrlBtn(6, 62, 26, "LOOP", 10, function()
+    State.Loop = (State.Loop == "off") and "all" or ((State.Loop == "all") and "one" or "off")
+    snd.Looped = (State.Mode == "local" and State.Loop == "one")
+    toast("Repeat: " .. State.Loop)
+    save(); UI.Refresh()
+end)
+
+local badge = new("TextLabel", { Position = UDim2.fromOffset(20, 376), Size = UDim2.fromOffset(140, 16), BackgroundTransparency = 1, Text = "", Font = Enum.Font.GothamBold, TextSize = 10, TextColor3 = THEME.Sub, TextXAlignment = Enum.TextXAlignment.Left }, bigView)
+
+
+local muteBtn = new("TextButton", { Position = UDim2.fromOffset(490, 371), Size = UDim2.fromOffset(44, 26), BackgroundColor3 = rgb(32, 36, 44), Text = "VOL", TextSize = 10, Font = Enum.Font.GothamBold, TextColor3 = THEME.Text, AutoButtonColor = false }, bigView)
+corner(muteBtn, UDim.new(0.5, 0))
+local volTrack = new("Frame", { Position = UDim2.fromOffset(540, 384), Size = UDim2.fromOffset(96, 5), BackgroundColor3 = rgb(50, 54, 62), BorderSizePixel = 0 }, bigView)
+corner(volTrack, 99)
+local volFill = new("Frame", { Size = UDim2.fromScale(0.5, 1), BackgroundColor3 = THEME.Accent, BorderSizePixel = 0 }, volTrack)
+corner(volFill, 99)
+local volKnob = new("Frame", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.new(0.5, 0, 0.5, 0), Size = UDim2.fromOffset(14, 14), BackgroundColor3 = rgb(236, 236, 240), BorderSizePixel = 0 }, volTrack)
+corner(volKnob, 99)
+local volHit = new("TextButton", { Position = UDim2.new(0, -6, 0, -12), Size = UDim2.new(1, 12, 1, 24), BackgroundTransparency = 1, Text = "" }, volTrack)
+
+local function setVolUI(v)
+    volFill.Size = UDim2.fromScale(v / 100, 1)
+    volKnob.Position = UDim2.new(v / 100, 0, 0.5, 0)
+end
+local sliding = false
+local function volFromX(x)
+    local rel = math.clamp((x - volTrack.AbsolutePosition.X) / math.max(1, volTrack.AbsoluteSize.X), 0, 1)
+    State.Volume = math.floor(rel * 100 + 0.5)
+    State.Muted = false
+    muteBtn.Text = "VOL"
+    setVolUI(State.Volume)
+    applyVolume()
+    save()
+end
+bind(volHit.InputBegan, function(input)
+    if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+        sliding = true
+        volFromX(input.Position.X)
+    end
+end)
+muteBtn.Activated:Connect(function()
+    State.Muted = not State.Muted
+    muteBtn.Text = State.Muted and "MUTE" or "VOL"
+    applyVolume()
+end)
+setVolUI(State.Volume)
+
+
+function UI.Rebuild(keepFocus)
+    local source
+    if currentFilter == "All" then source = AllSongs
+    elseif currentFilter == "♥" then
+        source = {}
+        for _, s in ipairs(AllSongs) do if isFav(s) then source[#source + 1] = s end end
+    else
+        for _, c in ipairs(Categories) do if c.name == currentFilter then source = c.songs end end
+    end
+    source = source or AllSongs
+    local q = string.lower(search.Text or "")
+    for i = #Shown, 1, -1 do Shown[i] = nil end
+    for _, s in ipairs(source) do
+        if q == "" or string.find(string.lower(s.name), q, 1, true) then Shown[#Shown + 1] = s end
+    end
+    local n = #Shown
+    if keepFocus then
+        target = math.clamp(math.floor(target + 0.5), 1, math.max(n, 1))
+    else
+        target, pos = 1, 1
+    end
+    pos = math.clamp(pos, 1, math.max(n, 1))
+    for _, c in ipairs(cards) do c.Song = nil; c.Cover.Song = nil end
+    dirtyFocus = true
+    UI.RenderStage()
+    updateFocus()
+end
+bind(search:GetPropertyChangedSignal("Text"), function() UI.Rebuild(false) end)
+
+heartBtn.Activated:Connect(function()
+    local song = Shown[focusIdx()]
+    if not song then return end
+    local key = tostring(song.id)
+    if Saved.favs[key] then Saved.favs[key] = nil else Saved.favs[key] = true end
+    save()
+    if currentFilter == "♥" then UI.Rebuild(true) else dirtyFocus = true; updateFocus() end
+end)
+
+local chips = {}
+local function addChip(label, key, order)
+    local b = new("TextButton", {
+        LayoutOrder = order, AutomaticSize = Enum.AutomaticSize.X, Size = UDim2.fromOffset(0, 26), BackgroundColor3 = rgb(32, 36, 44),
+        Text = label, Font = Enum.Font.GothamBold, TextSize = 12, TextColor3 = THEME.Sub, AutoButtonColor = false,
+    }, chipBar)
+    corner(b, 99)
+    new("UIPadding", { PaddingLeft = UDim.new(0, 12), PaddingRight = UDim.new(0, 12) }, b)
+    chips[key] = b
+    b.Activated:Connect(function()
+        currentFilter = key
+        for k, c in pairs(chips) do
+            local on = (k == key)
+            c.BackgroundColor3 = on and THEME.Accent or rgb(32, 36, 44)
+            c.TextColor3 = on and rgb(255, 255, 255) or THEME.Sub
+        end
+        UI.Rebuild(false)
+    end)
+end
+addChip("All (" .. #AllSongs .. ")", "All", 0)
+for i, c in ipairs(Categories) do addChip(c.icon .. " " .. c.name, c.name, i) end
+addChip("♥ Favs", "♥", 99)
+chips["All"].BackgroundColor3 = THEME.Accent
+chips["All"].TextColor3 = rgb(255, 255, 255)
+
+
+local function loopText()
+    return State.Loop == "off" and "🔁" or (State.Loop == "all" and "🔁" or "🔂")
+end
+function UI.Refresh()
+    local song = State.Current
+    local accent = song and song.color or THEME.Accent
+    miniTitle.Text = song and song.name or "Known Music"
+    barFill.BackgroundColor3, volFill.BackgroundColor3, miniProgFill.BackgroundColor3 = accent, accent, accent
+    for _, b in ipairs(eqBars) do b.BackgroundColor3 = accent end
+    islandStroke.Color = accent
+    islandStroke.Transparency = State.Playing and 0.5 or 0.88
+    playIcon.Visible = (not State.Playing) and (not State.Loading)
+    pauseIcon.Visible = State.Playing
+    playBtn.Text = State.Loading and "..." or ""
+    playBtn.BackgroundColor3 = accent
+    playBtn.TextColor3 = rgb(255, 255, 255)
+    shuffleBtn.BackgroundColor3 = State.Shuffle and accent or rgb(32, 36, 44)
+    loopBtn.Text = (State.Loop == "off") and "LOOP" or ((State.Loop == "all") and "LOOP ALL" or "LOOP 1")
+    loopBtn.BackgroundColor3 = (State.Loop ~= "off") and accent or rgb(32, 36, 44)
+    badge.Text = State.Paused and "PAUSED" or (State.Mode == "pass" and "MUSIC PASS" or "LOCAL ONLY")
+    timeR.Text = (State.Length > 0) and fmt(State.Length) or "--:--"
+    dirtyFocus = true
+    UI.RenderStage()
+    updateFocus()
+end
+
+function UI.FocusSong(song)
+    for i, s in ipairs(Shown) do
+        if s.id == song.id then target = i; dirtyFocus = true return end
+    end
+end
+
+local pulseId = 0
+local function pulsePill()
+    if isOpen then return end
+    pulseId = pulseId + 1
+    local id = pulseId
+    tween(island, 0.16, { Size = UDim2.fromOffset(PILL_W + 50, PILL_H + 8) })
+    task.delay(0.9, function()
+        if id == pulseId and not isOpen then
+            tween(island, 0.5, { Size = UDim2.fromOffset(PILL_W, PILL_H) }, Enum.EasingStyle.Back)
+        end
+    end)
+end
+
+function UI.SongChanged(song)
+    miniThumb.Set(song)
+    tween(glow, 0.6, { BackgroundColor3 = song.color })
+    UI.FocusSong(song)
+    barFill.Size = UDim2.fromScale(0, 1)
+    miniProgFill.Size = UDim2.fromScale(0, 1)
+    timeL.Text = "0:00"
+    pulsePill()
+    UI.Refresh()
+end
+
+
+overlay = new("Frame", { Size = UDim2.fromScale(1, 1), BackgroundColor3 = rgb(0, 0, 0), BackgroundTransparency = 0.4, Active = true, Visible = false, ZIndex = 50 }, bigView)
+local sp = new("Frame", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(400, 340), BackgroundColor3 = rgb(22, 26, 33), BorderSizePixel = 0, ZIndex = 51 }, overlay)
+corner(sp, 14)
+stroke(sp, rgb(255, 255, 255), 1, 0.85)
+new("TextLabel", { Position = UDim2.fromOffset(18, 10), Size = UDim2.fromOffset(200, 28), BackgroundTransparency = 1, Text = "SETTINGS", Font = Enum.Font.GothamBlack, TextSize = 18, TextColor3 = THEME.Text, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 52 }, sp)
+local spClose = new("TextButton", { Position = UDim2.new(1, -42, 0, 10), Size = UDim2.fromOffset(28, 28), BackgroundColor3 = rgb(255, 255, 255), BackgroundTransparency = 0.9, Text = "✕", Font = Enum.Font.GothamBold, TextSize = 14, TextColor3 = THEME.Text, ZIndex = 52 }, sp)
+corner(spClose, 99)
+local spScroll = new("ScrollingFrame", {
+    Position = UDim2.fromOffset(12, 46), Size = UDim2.new(1, -24, 1, -56), BackgroundTransparency = 1, BorderSizePixel = 0, ScrollBarThickness = 3,
+    CanvasSize = UDim2.new(), AutomaticCanvasSize = Enum.AutomaticSize.Y, ZIndex = 52,
+}, sp)
+new("UIListLayout", { Padding = UDim.new(0, 8), SortOrder = Enum.SortOrder.LayoutOrder }, spScroll)
+new("UIPadding", { PaddingRight = UDim.new(0, 6) }, spScroll)
+
+local order = 0
+local function nextOrder() order = order + 1 return order end
+local function sectionLabel(text)
+    new("TextLabel", { LayoutOrder = nextOrder(), Size = UDim2.new(1, 0, 0, 18), BackgroundTransparency = 1, Text = text, Font = Enum.Font.GothamBold, TextSize = 11, TextColor3 = THEME.Sub, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 53 }, spScroll)
+end
+local function rowFrame(h)
+    local f = new("Frame", { LayoutOrder = nextOrder(), Size = UDim2.new(1, 0, 0, h or 38), BackgroundColor3 = rgb(32, 38, 46), BorderSizePixel = 0, ZIndex = 53 }, spScroll)
+    corner(f, 8)
+    return f
+end
+local function addSwitch(text, get, set)
+    local f = rowFrame(38)
+    new("TextLabel", { Position = UDim2.fromOffset(12, 0), Size = UDim2.new(1, -80, 1, 0), BackgroundTransparency = 1, Text = text, Font = Enum.Font.GothamMedium, TextSize = 13, TextColor3 = THEME.Text, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 54 }, f)
+    local pill = new("TextButton", { AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, -10, 0.5, 0), Size = UDim2.fromOffset(44, 22), BackgroundColor3 = rgb(70, 74, 84), Text = "", AutoButtonColor = false, ZIndex = 54 }, f)
+    corner(pill, 99)
+    local knob = new("Frame", { AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.new(0, 3, 0.5, 0), Size = UDim2.fromOffset(16, 16), BackgroundColor3 = rgb(240, 240, 245), BorderSizePixel = 0, ZIndex = 55 }, pill)
+    corner(knob, 99)
+    local function paint()
+        local on = get()
+        tween(pill, 0.15, { BackgroundColor3 = on and THEME.Accent or rgb(70, 74, 84) })
+        tween(knob, 0.15, { Position = on and UDim2.new(1, -19, 0.5, 0) or UDim2.new(0, 3, 0.5, 0) })
+    end
+    pill.Activated:Connect(function() set(not get()); paint() end)
+    paint()
+    return paint
+end
+local function addButtons(list)
+    local f = rowFrame(38)
+    f.BackgroundTransparency = 1
+    local n = #list
+    for i, b in ipairs(list) do
+        local btn = new("TextButton", {
+            Position = UDim2.new((i - 1) / n, (i == 1) and 0 or 3, 0, 0), Size = UDim2.new(1 / n, (i == 1 or i == n) and -3 or -6, 1, 0),
+            BackgroundColor3 = rgb(38, 44, 54), Text = b[1], Font = Enum.Font.GothamBold, TextSize = 12, TextColor3 = THEME.Text, AutoButtonColor = true, ZIndex = 54,
+        }, f)
+        corner(btn, 8)
+        btn.Activated:Connect(b[2])
+    end
+    return f
+end
+
+sectionLabel("PLAY MODE")
+local modeRow = rowFrame(38)
+modeRow.BackgroundTransparency = 1
+local modePass = new("TextButton", { Size = UDim2.new(0.5, -3, 1, 0), Text = "🎵 Music Pass (all hear)", Font = Enum.Font.GothamBold, TextSize = 12, TextColor3 = THEME.Text, BackgroundColor3 = rgb(38, 44, 54), AutoButtonColor = false, ZIndex = 54 }, modeRow)
+local modeLocal = new("TextButton", { Position = UDim2.new(0.5, 3, 0, 0), Size = UDim2.new(0.5, -3, 1, 0), Text = "🎧 Local (only me)", Font = Enum.Font.GothamBold, TextSize = 12, TextColor3 = THEME.Text, BackgroundColor3 = rgb(38, 44, 54), AutoButtonColor = false, ZIndex = 54 }, modeRow)
+corner(modePass, 8); corner(modeLocal, 8)
+local function paintMode()
+    modePass.BackgroundColor3 = State.Mode == "pass" and THEME.Accent or rgb(38, 44, 54)
+    modeLocal.BackgroundColor3 = State.Mode == "local" and THEME.Accent or rgb(38, 44, 54)
+    if UI.ModeChip then
+        UI.ModeChip.Text = State.Mode == "pass" and "🎵 Music Pass ON" or "🎧 Local (only me)"
+        UI.ModeChip.BackgroundColor3 = State.Mode == "pass" and THEME.Accent or rgb(38, 44, 54)
+    end
+end
+local function setMode(m)
+    if State.Mode == m then return end
+    local resume = State.Current and (State.Playing or State.Loading)
+    if resume then Player.Stop() end
+    State.Mode = m
+    applyVolume(); paintMode(); save(); UI.Refresh()
+    toast(m == "pass" and "Music Pass mode" or "Local mode")
+    if resume then Player.Play(State.Current) end
+end
+modePass.Activated:Connect(function() setMode("pass") end)
+modeLocal.Activated:Connect(function() setMode("local") end)
+UI.ModeChip.Activated:Connect(function() setMode(State.Mode == "pass" and "local" or "pass") end)
+paintMode()
+
+sectionLabel("PLAYBACK")
+addSwitch("Auto-play next song", function() return State.AutoNext end, function(v) State.AutoNext = v; save() end)
+addSwitch("Shuffle", function() return State.Shuffle end, function(v) State.Shuffle = v; save(); UI.Refresh() end)
+addSwitch("Repeat current song", function() return State.Loop == "one" end, function(v)
+    State.Loop = v and "one" or "off"
+    snd.Looped = (State.Mode == "local" and State.Loop == "one")
+    save(); UI.Refresh()
+end)
+
+sectionLabel("CUSTOM SONG ID")
+local idRow = rowFrame(38)
+local idBox = new("TextBox", { Position = UDim2.fromOffset(8, 5), Size = UDim2.new(1, -92, 1, -10), BackgroundColor3 = rgb(22, 26, 33), Text = "", PlaceholderText = "Paste audio ID...", PlaceholderColor3 = THEME.Sub, TextColor3 = THEME.Text, Font = Enum.Font.GothamMedium, TextSize = 13, ClearTextOnFocus = false, ZIndex = 54 }, idRow)
+corner(idBox, 6)
+local idPlay = new("TextButton", { AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, -8, 0.5, 0), Size = UDim2.fromOffset(70, 26), BackgroundColor3 = THEME.Accent, Text = "▶ Play", Font = Enum.Font.GothamBold, TextSize = 12, TextColor3 = rgb(255, 255, 255), ZIndex = 54 }, idRow)
+corner(idPlay, 6)
+idPlay.Activated:Connect(function()
+    local digits = string.gsub(idBox.Text or "", "%D", "")
+    local n = tonumber(digits)
+    if not n then toast("Enter a valid ID") return end
+    local song = { name = "Custom " .. n, id = n, cat = "Custom", hue = (n % 360) / 360 }
+    song.color = Color3.fromHSV(song.hue, 0.78, 0.82)
+    song.dark = Color3.fromHSV(song.hue, 0.85, 0.25)
+    Player.Play(song, { song }, 1)
+    overlay.Visible = false
+end)
+
+sectionLabel("VEHICLE (needed for Music Pass trick)")
+local function spawnVehicle(kind, glowSize)
+    task.spawn(function()
+        State.LastRemote = os.clock()
+        local RE = getRE()
+        local v = RE and RE:FindFirstChild("1NoMoto1rVehicle1s")
+        if not v then toast("Vehicle remote not found") return end
+        v:FireServer(kind)
+        task.wait(1)
+        State.LastRemote = os.clock()
+        pcall(function()
+            local R = ReplicatedStorage:FindFirstChild("Remotes")
+            if R then
+                R:WaitForChild("SetUnderglow"):InvokeServer("ShockWave")
+                R:WaitForChild("SetUnderglowSize"):InvokeServer(glowSize, 1.5)
+            end
+        end)
+        toast(kind .. " spawned")
+    end)
+end
+addButtons({
+    { "🛹 Skateboard", function() spawnVehicle("SkateBoard", 1.6) end },
+    { "💎 Segway", function() spawnVehicle("SegwaySmall", 1.5) end },
+    { "❌ Remove", function()
+        local RE = getRE()
+        local v = RE and RE:FindFirstChild("1NoMoto1rVehicle1s")
+        if v then v:FireServer("Delete NoMotorVehicle") end
+        pcall(function()
+            local h = LocalPlayer.Character and LocalPlayer.Character:FindFirstChildOfClass("Humanoid")
+            if h then h:ChangeState(Enum.HumanoidStateType.Running) end
+        end)
+        toast("Vehicle removed")
+    end },
+})
+sectionLabel("EXTRAS (from Nothing Music)")
+local Extras = { rgb = false, loud = Saved.loud == true }
+local rgbHue = 0
+addSwitch("🌈 RGB board / underglow", function() return Extras.rgb end, function(v)
+    Extras.rgb = v
+    if not v then return end
+    task.spawn(function()
+        local RE = getRE()
+        local nm = RE and RE:FindFirstChild("1NoMoto1rVehicle1s")
+        local R = ReplicatedStorage:FindFirstChild("Remotes")
+        local glow = R and R:FindFirstChild("SetUnderglowColor")
+        while Extras.rgb and gui.Parent do
+            if os.clock() - (State.LastRemote or 0) > 3 then
+                rgbHue = (rgbHue + 0.02) % 1
+                local c = Color3.fromHSV(rgbHue, 1, 1)
+                if nm then pcall(function() nm:FireServer("NoMotorColor", c) end) end
+                if glow then pcall(function() glow:InvokeServer(1, c) end) end
+            end
+            task.wait(0.1)
+        end
+    end)
+end)
+
+local function maxVol(obj)
+    if not obj then return end
+    if obj:IsA("Sound") then obj.Volume = 5 return end
+    for _, d in ipairs(obj:GetDescendants()) do
+        if d:IsA("Sound") then d.Volume = 5 end
+    end
+end
+local loudRunning = false
+local function startLoud()
+    if loudRunning then return end
+    loudRunning = true
+    task.spawn(function()
+        while Extras.loud and gui.Parent do
+            pcall(function()
+                local myName = LocalPlayer.Name
+                local vehicles = workspace:FindFirstChild("Vehicles")
+                if vehicles then
+                    for _, veh in ipairs(vehicles:GetChildren()) do
+                        if veh.Name:lower():find(myName:lower(), 1, true) then
+                            local body = veh:FindFirstChild("Body")
+                            local turbo = body and body:FindFirstChild("TurboPosition")
+                            maxVol(turbo and turbo:FindFirstChild("SoundEmmiter"))
+                        end
+                    end
+                end
+                local model = workspace:FindFirstChild(myName)
+                if model then
+                    maxVol(model:FindFirstChild("NoMotorVehicleModel"))
+                    local bb = model:FindFirstChild("Boombox")
+                    local h = bb and bb:FindFirstChild("Handle")
+                    maxVol(h and h:FindFirstChild("PlayersChoice"))
+                end
+            end)
+            task.wait(0.2)
+        end
+        loudRunning = false
+    end)
+end
+addSwitch("🔊 Max volume boost (vehicle / boombox)", function() return Extras.loud end, function(v)
+    Extras.loud = v
+    Saved.loud = v
+    save()
+    if v then startLoud() end
+end)
+if Extras.loud then startLoud() end
+
+
+do
+    local RP_ENABLED = true     
+    local RP_NAME = "ᴋɴᴏᴡɴ ᴍᴜꜱɪᴄ "
+    local RP_BIO = "12OO+ IDs / Better GUI / Epic Vibe"
+    local RP_REAPPLY = 300      
+    local RP_COLOR_STEP = 0.5   
+    task.spawn(function()
+        if not RP_ENABLED then return end
+        local RE = ReplicatedStorage:WaitForChild("RE", 15)
+        if not RE then return end
+        local colorRE = RE:WaitForChild("1RPNam1eColo1r", 10)
+        local textRE = RE:WaitForChild("1RPNam1eTex1t", 10)
+        if not (colorRE and textRE) then return end
+
+        
+        task.spawn(function()
+            while gui.Parent do
+                pcall(function() textRE:FireServer("RolePlayName", RP_NAME) end)
+                pcall(function() textRE:FireServer("RolePlayBio", RP_BIO) end)
+                for _ = 1, RP_REAPPLY do
+                    if not gui.Parent then return end
+                    task.wait(1)
+                end
+            end
+        end)
+
+        
+        local hue = 0
+        while gui.Parent do
+            hue = (hue + 0.03) % 1
+            if os.clock() - (State.LastRemote or 0) > 3 then
+                local nameCol = Color3.fromHSV(hue, 1, 1)
+                local bioCol = Color3.fromHSV((hue + 0.5) % 1, 1, 1)
+                pcall(function() colorRE:FireServer("PickingRPNameColor", nameCol) end)
+                pcall(function() colorRE:FireServer("PickingRPBioColor", bioCol) end)
+            end
+            task.wait(RP_COLOR_STEP)
+        end
+    end)
+end
+
+sectionLabel("INFO")
+new("TextLabel", { LayoutOrder = nextOrder(), Size = UDim2.new(1, 0, 0, 62), BackgroundTransparency = 1, TextWrapped = true, Text = "Songs library by AJ • Known Music Island GUI.\nIn Music Pass mode the song plays for everyone but cannot be paused (Pause stops it, Play restarts it). Local mode is pause/resume friendly but only you hear it.", Font = Enum.Font.Gotham, TextSize = 12, TextColor3 = THEME.Sub, TextXAlignment = Enum.TextXAlignment.Left, TextYAlignment = Enum.TextYAlignment.Top, ZIndex = 53 }, spScroll)
+
+gearBtn.Activated:Connect(function() overlay.Visible = true end)
+spClose.Activated:Connect(function() overlay.Visible = false end)
+
+
+local openToken = 0
+setOpen = function(open)
+    if open == isOpen then return end
+    isOpen = open
+    openToken = openToken + 1
+    local tk = openToken
+    pulseId = pulseId + 1
+    if open then
+        bigView.Visible = true
+        bigView.GroupTransparency = 1
+        miniHit.Visible = false
+        tween(miniView, 0.12, { GroupTransparency = 1 })
+        tween(island, 0.6, { Size = UDim2.fromOffset(OPEN_W, OPEN_H) }, Enum.EasingStyle.Back)
+        tween(uiScale, 0.6, { Scale = targetScale(true) }, Enum.EasingStyle.Back)
+        setRadius(R_OPEN, 0.5)
+        pos = target
+        UI.RenderStage()
+        dirtyFocus = true
+        updateFocus()
+        task.delay(0.14, function()
+            if tk ~= openToken then return end
+            tween(bigView, 0.35, { GroupTransparency = 0 })
+        end)
+    else
+        overlay.Visible = false
+        tween(bigView, 0.14, { GroupTransparency = 1 })
+        tween(island, 0.5, { Size = UDim2.fromOffset(PILL_W, PILL_H) }, Enum.EasingStyle.Quint)
+        tween(uiScale, 0.5, { Scale = targetScale(false) }, Enum.EasingStyle.Quint)
+        setRadius(R_PILL, 0.5)
+        task.delay(0.16, function()
+            if tk ~= openToken then return end
+            bigView.Visible = false
+            miniView.GroupTransparency = 1
+            tween(miniView, 0.3, { GroupTransparency = 0 })
+            miniHit.Visible = true
+        end)
+    end
+end
+collapseBtn.Activated:Connect(function() setOpen(false) end)
+
+
+local dragInfo = nil
+local function makeDrag(handle, onTap)
+    bind(handle.InputBegan, function(input)
+        if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+            dragInfo = { start = Vector2.new(input.Position.X, input.Position.Y), pos = island.Position, moved = false, tap = onTap }
+        end
+    end)
+end
+makeDrag(miniHit, function() setOpen(true) end)
+makeDrag(titleBtn, nil)
+
+
+bind(UserInputService.InputChanged, function(input)
+    local t = input.UserInputType
+    if t == Enum.UserInputType.MouseMovement or t == Enum.UserInputType.Touch then
+        if dragInfo then
+            local d = Vector2.new(input.Position.X, input.Position.Y) - dragInfo.start
+            if not dragInfo.moved and d.Magnitude > 6 then dragInfo.moved = true end
+            if dragInfo.moved then
+                local vp = workspace.CurrentCamera.ViewportSize
+                local p = dragInfo.pos
+                island.Position = UDim2.new(p.X.Scale, math.clamp(p.X.Offset + d.X, -vp.X / 2, vp.X / 2), p.Y.Scale, math.clamp(p.Y.Offset + d.Y, 0, vp.Y - 40))
+            end
+        end
+        if stageDrag then
+            local dx = input.Position.X - stageDrag.x
+            if not stageDrag.moved and math.abs(dx) > 8 then stageDrag.moved = true; justDragged = true end
+            if stageDrag.moved then
+                target = math.clamp(stageDrag.start - dx / (CARD_STEP * uiScale.Scale), 1, math.max(#Shown, 1))
+            end
+        end
+        if sliding then volFromX(input.Position.X) end
+    elseif t == Enum.UserInputType.MouseWheel and isOpen and not overlay.Visible and #Shown > 0 then
+        local m = UserInputService:GetMouseLocation()
+        local ap, as = stage.AbsolutePosition, stage.AbsoluteSize
+        if m.X >= ap.X and m.X <= ap.X + as.X and m.Y >= ap.Y and m.Y <= ap.Y + as.Y then
+            target = math.clamp(math.floor(target + 0.5) - input.Position.Z, 1, #Shown)
+        end
+    end
+end)
+bind(UserInputService.InputEnded, function(input)
+    if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+        sliding = false
+        if stageDrag then
+            if stageDrag.moved then target = math.clamp(math.floor(target + 0.5), 1, math.max(#Shown, 1)) end
+            stageDrag = nil
+        end
+        if dragInfo then
+            local d = dragInfo
+            dragInfo = nil
+            if not d.moved and d.tap then d.tap() end
+        end
+    end
+end)
+bind(UserInputService.InputBegan, function(input, gp)
+    if gp then return end
+    if input.KeyCode == Enum.KeyCode.RightControl then
+        gui.Enabled = not gui.Enabled
+    elseif isOpen and not overlay.Visible then
+        if input.KeyCode == Enum.KeyCode.Left then stepTarget(-1)
+        elseif input.KeyCode == Enum.KeyCode.Right then stepTarget(1)
+        elseif input.KeyCode == Enum.KeyCode.Return then
+            local song = Shown[focusIdx()]
+            if song then Player.Play(song, Shown, focusIdx()) end
+        end
+    end
+end)
+
+local function unload()
+    pcall(function() Player.Stop() end)
+    for _, c in ipairs(connections) do pcall(function() c:Disconnect() end) end
+    pcall(function() snd:Destroy() end)
+    pcall(function() gui:Destroy() end)
+    pcall(function() if introGui then introGui:Destroy() end end)
+    pcall(function() if introSnd then introSnd:Destroy() end end)
+    _G.__KnownMusicUnload = nil
+end
+_G.__KnownMusicUnload = unload
+
+
+local t = 0
+bind(RunService.Heartbeat, function(dt)
+    t = t + dt
+
+    
+    if not isOpen then
+        pos = target
+    elseif pos ~= target then
+        local diff = target - pos
+        if math.abs(diff) < 0.002 then pos = target else pos = pos + diff * (1 - math.exp(-12 * dt)) end
+        UI.RenderStage()
+        updateFocus()
+    end
+
+    
+    if not isOpen then
+        local amp = 0
+        if State.Playing then
+            if State.Mode == "local" then amp = 0.3 + 0.7 * math.clamp(snd.PlaybackLoudness / 450, 0, 1) else amp = 1 end
+        end
+        for i, b in ipairs(eqBars) do
+            local h = 0.18
+            if State.Playing then h = 0.2 + 0.8 * amp * math.abs(math.sin(t * (3 + i * 1.7) + i * 1.3)) end
+            b.Size = UDim2.new(0, 4, h, 0)
+        end
+    end
+
+    
+    if State.Playing then
+        local e = elapsed()
+        timeL.Text = fmt(e)
+        local p = 0
+        if State.Length > 0 then
+            p = math.clamp(e / State.Length, 0, 1)
+            barFill.Size = UDim2.fromScale(p, 1)
+            miniProgFill.Size = UDim2.fromScale(p, 1)
+            if not State.EndFired and e >= State.Length - 0.12 and not (State.Mode == "local" and snd.Looped) then
+                State.EndFired = true
+                task.spawn(handleEnd)
+            end
+        else
+            local w = (t * 0.15) % 1
+            barFill.Size = UDim2.fromScale(w, 1)
+            miniProgFill.Size = UDim2.fromScale(w, 1)
+        end
+    end
+end)
+
+
+local SHOW_INTRO = true                 
+local INTRO_SONG_NAME, INTRO_SONG_ID = "all time funk", 123809083385992
+local INTRO_CREDITS = {
+    { role = "SCRIPT CODED BY", name = "Known_Kai", user = "yorichii_566", color = rgb(255, 72, 92) },
+    { role = "GUI DESIGNED BY", name = "Kabir", user = "Kabir_Priv", color = rgb(96, 140, 255) },
+}
+
+local function runIntro(onDone)
+    local skipped, ending = false, false
+    local cam = workspace.CurrentCamera
+    local TOTAL = 15.7
+
+    introGui = new("ScreenGui", { Name = "KnownMusicIntro", ResetOnSpawn = false, IgnoreGuiInset = true, DisplayOrder = 1000, ZIndexBehavior = Enum.ZIndexBehavior.Sibling })
+    pcall(function() introGui.ScreenInsets = Enum.ScreenInsets.None end)
+    do
+        local ok = pcall(function() introGui.Parent = (gethui and gethui()) or game:GetService("CoreGui") end)
+        if not ok or not introGui.Parent then introGui.Parent = LocalPlayer:WaitForChild("PlayerGui") end
+    end
+
+    
+    local root = new("CanvasGroup", { Size = UDim2.fromScale(1, 1), BackgroundColor3 = rgb(5, 6, 9), BorderSizePixel = 0, Active = true }, introGui)
+
+    local glow = new("Frame", { Size = UDim2.fromScale(1, 1), BackgroundColor3 = THEME.Accent, BorderSizePixel = 0 }, root)
+    new("UIGradient", { Rotation = 90, Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(0.5, 0.94), NumberSequenceKeypoint.new(1, 0.5) }) }, glow)
+
+    
+    local EQN = 56
+    local eqHolder = new("Frame", { AnchorPoint = Vector2.new(0, 1), Position = UDim2.fromScale(0, 1), Size = UDim2.fromScale(1, 0.4), BackgroundTransparency = 1 }, root)
+    local bars = {}
+    for i = 1, EQN do
+        bars[i] = new("Frame", { AnchorPoint = Vector2.new(0, 1), Position = UDim2.new((i - 1) / EQN, 1, 1, 0), Size = UDim2.new(1 / EQN, -2, 0.08, 0), BackgroundColor3 = THEME.Accent, BackgroundTransparency = 0.25, BorderSizePixel = 0 }, eqHolder)
+    end
+
+    local content = new("Frame", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, ZIndex = 5 }, root)
+    local cscale = new("UIScale", {}, content)
+    local function fit()
+        local vp = cam and cam.ViewportSize or Vector2.new(1280, 720)
+        local sc = math.clamp(math.min(vp.X / 720, vp.Y / 460), 0.3, 2.4)
+        cscale.Scale = sc
+        content.Size = UDim2.fromScale(1 / sc, 1 / sc)
+    end
+    fit()
+    if cam then bind(cam:GetPropertyChangedSignal("ViewportSize"), fit) end
+
+    local flash = new("Frame", { Size = UDim2.fromScale(1, 1), BackgroundColor3 = rgb(255, 255, 255), BackgroundTransparency = 1, BorderSizePixel = 0, ZIndex = 50 }, root)
+
+    local function phase()
+        return new("CanvasGroup", { Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, GroupTransparency = 1, BorderSizePixel = 0, Visible = false }, content)
+    end
+    local function show(p, t)
+        p.Visible = true
+        tween(p, t or 0.3, { GroupTransparency = 0 })
+    end
+    local function hide(p, t)
+        tween(p, t or 0.3, { GroupTransparency = 1 })
+        task.delay((t or 0.3) + 0.05, function() p.Visible = false end)
+    end
+    local function lbl(parent, props)
+        props.BackgroundTransparency = 1
+        return new("TextLabel", props, parent)
+    end
+
+    
+    local P1 = phase()
+    local TITLE = "KNOWN MUSIC"
+    local function titleLabel(color, trans, z)
+        return lbl(P1, { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.4), Size = UDim2.new(1, 0, 0, 110), Text = TITLE, Font = Enum.Font.GothamBlack, TextSize = 78, TextColor3 = color, TextTransparency = trans, ZIndex = z, MaxVisibleGraphemes = 0 })
+    end
+    local tRed = titleLabel(rgb(255, 40, 70), 0.35, 1)
+    local tCyan = titleLabel(rgb(40, 220, 255), 0.35, 2)
+    local tMain = titleLabel(rgb(255, 255, 255), 0, 3)
+    local subT = lbl(P1, { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.56), Size = UDim2.new(1, 0, 0, 24), Text = "I S L A N D   E D I T I O N", Font = Enum.Font.GothamBold, TextSize = 16, TextColor3 = THEME.Sub, TextTransparency = 1 })
+
+    
+    local P2 = phase()
+    lbl(P2, { Position = UDim2.new(0, 0, 0.46, -215), Size = UDim2.new(1, 0, 0, 30), Text = "C R E D I T S", Font = Enum.Font.GothamBlack, TextSize = 20, TextColor3 = THEME.Sub })
+    local spinners = {}
+    local cards = {}
+    for i, c in ipairs(INTRO_CREDITS) do
+        local x = (i - (#INTRO_CREDITS + 1) / 2) * 350
+        local card = new("Frame", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.new(0.5, x, 0.46, 40), Size = UDim2.fromOffset(330, 320), BackgroundColor3 = rgb(14, 16, 22), BackgroundTransparency = 0.1, BorderSizePixel = 0 }, P2)
+        corner(card, 22)
+        local seq = ColorSequence.new({ ColorSequenceKeypoint.new(0, c.color), ColorSequenceKeypoint.new(0.5, rgb(255, 255, 255)), ColorSequenceKeypoint.new(1, c.color) })
+        local st = stroke(card, rgb(255, 255, 255), 2, 0)
+        spinners[#spinners + 1] = new("UIGradient", { Color = seq }, st)
+        lbl(card, { Position = UDim2.fromOffset(0, 22), Size = UDim2.new(1, 0, 0, 18), Text = c.role, Font = Enum.Font.GothamBold, TextSize = 13, TextColor3 = THEME.Sub })
+        local ring = new("Frame", { AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 56), Size = UDim2.fromOffset(132, 132), BackgroundColor3 = rgb(24, 26, 34), BorderSizePixel = 0 }, card)
+        corner(ring, UDim.new(0.5, 0))
+        local rs = stroke(ring, rgb(255, 255, 255), 4, 0)
+        spinners[#spinners + 1] = new("UIGradient", { Color = seq }, rs)
+        local img = new("ImageLabel", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(114, 114), BackgroundColor3 = rgb(30, 32, 42), BorderSizePixel = 0, Image = "", ScaleType = Enum.ScaleType.Crop }, ring)
+        corner(img, UDim.new(0.5, 0))
+        local initial = lbl(img, { Size = UDim2.fromScale(1, 1), Text = string.upper(string.sub(c.name, 1, 1)), Font = Enum.Font.GothamBlack, TextSize = 54, TextColor3 = c.color })
+        lbl(card, { Position = UDim2.fromOffset(0, 206), Size = UDim2.new(1, 0, 0, 38), Text = c.name, Font = Enum.Font.GothamBlack, TextSize = 32, TextColor3 = rgb(255, 255, 255) })
+        lbl(card, { Position = UDim2.fromOffset(0, 250), Size = UDim2.new(1, 0, 0, 22), Text = "@" .. c.user, Font = Enum.Font.GothamBold, TextSize = 16, TextColor3 = c.color })
+        cards[i] = { Frame = card, X = x }
+        
+        task.spawn(function()
+            local ok, uid = pcall(function() return Players:GetUserIdFromNameAsync(c.user) end)
+            if ok and uid and not ending then
+                img.Image = "rbxthumb://type=AvatarHeadShot&id=" .. tostring(uid) .. "&w=150&h=150"
+                initial.Visible = false
+            end
+        end)
+    end
+
+    
+    local P3 = phase()
+    local body = new("Frame", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.46), Size = UDim2.new(1, -80, 0, 330), BackgroundTransparency = 1 }, P3)
+    lbl(body, { Size = UDim2.new(1, 0, 0, 30), Text = "W H A T ' S   I N S I D E", Font = Enum.Font.GothamBlack, TextSize = 20, TextColor3 = THEME.Sub })
+    local panel = new("Frame", { Position = UDim2.fromOffset(0, 40), Size = UDim2.new(1, 0, 0, 104), BackgroundColor3 = rgb(16, 18, 26), BackgroundTransparency = 0.1, BorderSizePixel = 0 }, body)
+    corner(panel, 18)
+    stroke(panel, THEME.Accent, 2, 0.2)
+    local countLbl = lbl(panel, { Position = UDim2.fromOffset(18, 0), Size = UDim2.fromOffset(220, 104), Text = "0", Font = Enum.Font.GothamBlack, TextSize = 60, TextColor3 = THEME.Accent, TextXAlignment = Enum.TextXAlignment.Center })
+    lbl(panel, { Position = UDim2.fromOffset(252, 20), Size = UDim2.new(1, -270, 0, 28), Text = "SONGS THAT ACTUALLY WORK", Font = Enum.Font.GothamBlack, TextSize = 20, TextColor3 = rgb(255, 255, 255), TextXAlignment = Enum.TextXAlignment.Left })
+    lbl(panel, { Position = UDim2.fromOffset(252, 52), Size = UDim2.new(1, -270, 0, 40), Text = "Unlike other scripts that claim hundreds of songs but most of them don't even play. lol.", Font = Enum.Font.GothamMedium, TextSize = 14, TextColor3 = THEME.Sub, TextXAlignment = Enum.TextXAlignment.Left, TextYAlignment = Enum.TextYAlignment.Top, TextWrapped = true })
+
+    local HL = '<font color="#ff5a64">'
+    local ROWS = {
+        "A " .. HL .. "Dynamic Island</font> pill that expands into a " .. HL .. "cover-flow</font> carousel",
+        HL .. "Real cover art</font> pulled from every audio asset",
+        HL .. "Music Pass</font> (everyone hears it) + " .. HL .. "Local</font> mode (only you)",
+        "Search, categories, favourites, shuffle, repeat & auto-next",
+        HL .. "Actively updated</font> - new songs get added all the time",
+    }
+    local rowObjs = {}
+    for i, text in ipairs(ROWS) do
+        local r = new("Frame", { Position = UDim2.fromOffset(0, 162 + (i - 1) * 34), Size = UDim2.new(1, 0, 0, 26), BackgroundTransparency = 1 }, body)
+        local dot = new("Frame", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(14, 13), Size = UDim2.fromOffset(9, 9), Rotation = 45, BackgroundColor3 = THEME.Accent, BackgroundTransparency = 1, BorderSizePixel = 0 }, r)
+        local l = lbl(r, { Position = UDim2.fromOffset(34, 0), Size = UDim2.new(1, -34, 1, 0), Text = text, RichText = true, Font = Enum.Font.GothamMedium, TextSize = 17, TextColor3 = rgb(225, 228, 235), TextXAlignment = Enum.TextXAlignment.Left, TextTransparency = 1 })
+        rowObjs[i] = { Dot = dot, Label = l }
+    end
+
+    
+    local P4 = phase()
+    lbl(P4, { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.4), Size = UDim2.new(1, 0, 0, 90), Text = "ENJOY THE MUSIC", Font = Enum.Font.GothamBlack, TextSize = 64, TextColor3 = rgb(255, 255, 255) })
+    lbl(P4, { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.54), Size = UDim2.new(1, 0, 0, 24), Text = "Known Music  -  Island Edition", Font = Enum.Font.GothamBold, TextSize = 16, TextColor3 = THEME.Sub })
+
+    
+    local skipBtn = new("TextButton", { AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -16, 0, 16), Size = UDim2.fromOffset(96, 30), BackgroundColor3 = rgb(255, 255, 255), BackgroundTransparency = 0.88, Text = "SKIP  >", Font = Enum.Font.GothamBold, TextSize = 13, TextColor3 = rgb(255, 255, 255), ZIndex = 60 }, root)
+    corner(skipBtn, UDim.new(0.5, 0))
+    task.spawn(function()
+        pcall(function()
+            local probe = new("ScreenGui", { Name = "KnownMusicProbe", ResetOnSpawn = false, IgnoreGuiInset = true, Enabled = true })
+            probe.Parent = introGui.Parent
+            local pf = new("Frame", { Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1 }, probe)
+            task.wait(0.1)
+            local rightInset = (root.AbsolutePosition.X + root.AbsoluteSize.X) - (pf.AbsolutePosition.X + pf.AbsoluteSize.X)
+            local topInset = pf.AbsolutePosition.Y - root.AbsolutePosition.Y
+            probe:Destroy()
+            skipBtn.Position = UDim2.new(1, -16 - math.max(0, rightInset), 0, 16 + math.max(0, topInset))
+        end)
+    end)
+    local barLbl = new("TextLabel", { AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 1, -34), Size = UDim2.new(0.8, 0, 0, 16), BackgroundTransparency = 1, Text = "", Font = Enum.Font.GothamBold, TextSize = 12, TextColor3 = rgb(255, 255, 255), ZIndex = 20 }, root)
+    local barBG = new("Frame", { AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 1, -22), Size = UDim2.new(0.6, 0, 0, 4), BackgroundColor3 = rgb(255, 255, 255), BackgroundTransparency = 0.8, BorderSizePixel = 0, ZIndex = 20 }, root)
+    corner(barBG, 99)
+    local barFill = new("Frame", { Size = UDim2.fromScale(0, 1), BackgroundColor3 = THEME.Accent, BorderSizePixel = 0, ZIndex = 21 }, barBG)
+    corner(barFill, 99)
+    local STATUS = {
+        { 0, "Connecting to song database" },
+        { 0.12, "Loaded " .. #AllSongs .. " songs (" .. DBSource .. ")" },
+        { 0.4, "Fetching cover art" },
+        { 0.65, "Building the carousel" },
+        { 0.9, "Ready" },
+    }
+
+    
+    local introId = INTRO_SONG_ID
+    for _, s in ipairs(AllSongs) do
+        if string.lower(s.name) == INTRO_SONG_NAME then introId = s.id break end
+    end
+    introSnd = new("Sound", { Name = "KM_Intro", SoundId = "rbxassetid://" .. string.format("%d", introId), Volume = 0, Looped = false }, SoundService)
+    local baseVol = State.Muted and 0 or math.max(0.5, State.Volume / 100 * 3)
+    task.spawn(function()
+        local t0 = os.clock()
+        while introSnd and not introSnd.IsLoaded and os.clock() - t0 < 4 and not ending do task.wait(0.1) end
+        if ending or not introSnd then return end
+        introSnd:Play()
+        tween(introSnd, 1.0, { Volume = baseVol })
+    end)
+
+    
+    local t, flashV, avg, gAcc, statusIdx = 0, 0, 0, 0, 0
+    local startClock = os.clock()
+    bind(RunService.Heartbeat, function(dt)
+        t = t + dt
+        local hue = (t * 0.06) % 1
+        glow.BackgroundColor3 = Color3.fromHSV(hue, 0.85, 0.75)
+
+        local loud = 0
+        if introSnd and introSnd.IsPlaying then loud = introSnd.PlaybackLoudness end
+        if loud > 120 and loud > avg * 1.35 then flashV = 0.18 end
+        avg = avg + (loud - avg) * math.min(1, dt * 3)
+        flashV = math.max(0, flashV - dt * 1.1)
+        flash.BackgroundTransparency = 1 - flashV
+
+        local amp = (loud > 0) and math.clamp(loud / 350, 0.12, 1) or (0.3 + 0.12 * math.sin(t * 3))
+        for i, b in ipairs(bars) do
+            local k = math.abs(i - (EQN + 1) / 2) / (EQN / 2)
+            local env = 1 - 0.5 * k
+            local h = 0.04 + amp * env * (0.4 * math.abs(math.sin(t * 2.3 + i * 0.5)) + 0.3 * math.abs(math.sin(t * 3.9 + i * 1.1)) + 0.15)
+            b.Size = UDim2.new(1 / EQN, -2, math.min(h, 0.95), 0)
+            b.BackgroundColor3 = Color3.fromHSV((hue + i / EQN * 0.25) % 1, 0.7, 1)
+        end
+
+        for _, g in ipairs(spinners) do g.Rotation = (t * 120) % 360 end
+
+        if P1.Visible then   
+            gAcc = gAcc + dt
+            if gAcc > 0.07 then
+                gAcc = 0
+                local j = (math.random() < 0.15) and 14 or 3
+                tRed.Position = UDim2.new(0.5, math.random(-j, j), 0.4, math.random(-2, 2))
+                tCyan.Position = UDim2.new(0.5, math.random(-j, j), 0.4, math.random(-2, 2))
+            end
+        end
+
+        local p = skipped and 1 or math.clamp((os.clock() - startClock) / TOTAL, 0, 1)
+        barFill.Size = UDim2.fromScale(p, 1)
+        local idx = 1
+        for i, s in ipairs(STATUS) do if p >= s[1] then idx = i end end
+        barLbl.Text = STATUS[idx][2] .. "   " .. math.floor(p * 100) .. "%"
+    end)
+
+    
+    local function finish()
+        if ending then return end
+        ending = true
+        local fadeT = 1.2
+        tween(root, fadeT, { GroupTransparency = 1 })
+        if introSnd then tween(introSnd, fadeT + 0.4, { Volume = 0 }) end
+        task.wait(fadeT + 0.45)
+        pcall(function() introGui:Destroy() end)
+        pcall(function() introSnd:Destroy() end)
+        introGui, introSnd = nil, nil
+        if onDone then onDone() end
+    end
+    skipBtn.Activated:Connect(function() skipped = true end)
+
+    local function hold(sec)
+        local t0 = os.clock()
+        while not skipped and os.clock() - t0 < sec do task.wait(0.03) end
+        return not skipped
+    end
+
+    local function timeline()
+        
+        show(P1, 0.25)
+        for i = 0, #TITLE do
+            if skipped then return end
+            tMain.MaxVisibleGraphemes, tRed.MaxVisibleGraphemes, tCyan.MaxVisibleGraphemes = i, i, i
+            flashV = 0.14
+            task.wait(0.07)
+        end
+        tween(subT, 0.5, { TextTransparency = 0.15 })
+        if not hold(2.0) then return end
+        hide(P1, 0.3)
+        if not hold(0.4) then return end
+
+        
+        show(P2, 0.3)
+        for i, c in ipairs(cards) do
+            task.delay((i - 1) * 0.25, function()
+                tween(c.Frame, 0.6, { Position = UDim2.new(0.5, c.X, 0.46, 0) }, Enum.EasingStyle.Back)
+            end)
+        end
+        if not hold(3.8) then return end
+        hide(P2, 0.3)
+        if not hold(0.4) then return end
+
+        
+        show(P3, 0.3)
+        task.spawn(function()
+            local n = #AllSongs
+            local shown = (n >= 100) and (math.floor(n / 100) * 100) or n
+            local t0 = os.clock()
+            while not ending and os.clock() - t0 < 1.2 do
+                local a = math.clamp((os.clock() - t0) / 1.2, 0, 1)
+                countLbl.Text = tostring(math.floor(shown * (1 - (1 - a) ^ 3)))
+                task.wait(0.03)
+            end
+            countLbl.Text = tostring(shown) .. ((n >= 100) and "+" or "")
+        end)
+        for i, r in ipairs(rowObjs) do
+            task.delay(0.5 + (i - 1) * 0.4, function()
+                tween(r.Label, 0.4, { TextTransparency = 0 })
+                tween(r.Dot, 0.4, { BackgroundTransparency = 0 })
+            end)
+        end
+        if not hold(5.9) then return end
+        hide(P3, 0.3)
+        if not hold(0.4) then return end
+
+        
+        show(P4, 0.3)
+        flashV = 0.4
+        hold(1.3)
+    end
+
+    task.spawn(function()
+        pcall(timeline)
+        finish()
+    end)
+end
+
+
+applyVolume()
+UI.Rebuild(false)
+UI.Refresh()
+miniThumb.Set({ name = "Known Music", id = 0, cat = "Insert", hue = 0.98, color = THEME.Accent, dark = rgb(60, 8, 12) })
+
+local function showIsland()
+    tween(island, 0.7, { Position = UDim2.new(0.5, 0, 0, 14) }, Enum.EasingStyle.Back)
+    task.delay(0.9, function()
+        setOpen(true)
+        toast(#AllSongs .. " songs  •  " .. DBSource)
+    end)
+end
+
+local introOk = false
+if SHOW_INTRO then introOk = pcall(runIntro, showIsland) end
+if not introOk then
+    pcall(function() if introGui then introGui:Destroy() end end)
+    pcall(function() if introSnd then introSnd:Destroy() end end)
+    introGui, introSnd = nil, nil
+    showIsland()
+end
+
+-- This Script By KABIR
+--  _________________  ____   ____  ____          ______              _____        _____   _________________             _____    _____      _____        ____    ____        _____         _____    ____      _____
+-- /                 \|    | |    ||    |     ___|\     \         ___|\    \   ___|\    \ /                 \       ___|\     \  |\    \    /    /|      |    |  |    |   ___|\    \   ___|\     \  |    | ___|\    \
+-- \______     ______/|    | |    ||    |    |    |\     \       /    /\    \ |    |\    \\______     ______/      |    |\     \ | \    \  /    / |      |    |  |    |  /    /\    \ |    |\     \ |    ||    |\    \
+--    \( /    /  )/   |    |_|    ||    |    |    |/____/|      |    |  |    ||    | |    |  \( /    /  )/         |    | |     ||  \____\/    /  /      |    | /    // |    |  |    ||    | |     ||    ||    | |    |
+--     ' |   |   '    |    .-.    ||    | ___|    \|   | |      |    |__|    ||    |/____/    ' |   |   '          |    | /_ _ /  \ |    /    /  /       |    |/ _ _//  |    |__|    ||    | /_ _ / |    ||    |/____/
+--       |   |        |    | |    ||    ||    \    \___|/       |    .--.    ||    |\    \      |   |              |    |\    \    \|___/    /  /        |    |\    \'  |    .--.    ||    |\    \  |    ||    |\    \
+--      /   //        |    | |    ||    ||    |\     \          |    |  |    ||    | |    |    /   //              |    | |    |       /    /  /         |    | \    \  |    |  |    ||    | |    | |    ||    | |    |
+--     /___//         |____| |____||____||\ ___\|_____|         |____|  |____||____| |____|   /___//               |____|/____/|      /____/  /          |____|  \____\ |____|  |____||____|/____/| |____||____| |____|
+--    |`   |          |    | |    ||    || |    |     |         |    |  |    ||    | |    |  |`   |                |    /     ||     |`    | /           |    |   |    ||    |  |    ||    /     || |    ||    | |    |
+--    |____|          |____| |____||____| \|____|_____|         |____|  |____||____| |____|  |____|                |____|_____|/     |_____|/            |____|   |____||____|  |____||____|_____|/ |____||____| |____|
+--      \(              \(     )/    \(      \(    )/             \(      )/    \(     )/      \(                    \(    )/           )/                 \(       )/    \(      )/    \(    )/      \(    \(     )/
+--       '               '     '      '       '    '               '      '      '     '        '                     '    '            '                   '       '      '      '      '    '        '     '     '
